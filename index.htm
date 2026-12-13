@@ -1,1170 +1,2047 @@
-<!doctype html>
-<html lang="en" dir="ltr" class="dark">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BE STREAM Digital — PREMIUM 4K Global Digital Television &amp; VOD</title>
-  <meta name="description" content="BE STREAM Digital Official Platform (bestreamdigital.com): +60,000 Live Channels, +100,000 Movies VOD, +50,000 Complete Series in 4K UHD. Supports King 4k Player, IBO One, BoB Player, ORA Player, IBO Player, IBOX Player." />
-  <meta property="og:title" content="BE STREAM Digital — PREMIUM 4K Global Digital Television &amp; VOD" />
-  <meta property="og:description" content="+60,000 Live TV Channels, +100,000 Movies &amp; +50,000 Series in 4K Ultra HD." />
+  <title>BE STREAM digital — 4K IPTV & Digital Streaming Subscriptions</title>
+  <meta name="description" content="BE STREAM digital: 4K live TV, sports, 65,000+ movies & series, Prime Video, Shahid VIP, STARZPLAY, Peacock & Disney+, fast activation." />
+  <meta property="og:title" content="BE STREAM digital — 4K IPTV & Digital Streaming Subscriptions" />
+  <meta property="og:description" content="18,000+ live channels and 65,000+ VOD titles in 4K plus Prime Video, Shahid VIP, STARZPLAY, Peacock, and Disney+." />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Outfit', 'Readex Pro', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'Readex Pro', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            accent: '#22D3EE',
-            obsidian: '#070B14',
-            surface: '#0E1525',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    html {
-      scroll-behavior: smooth;
-      background-color: #070B14;
-      color: #F3F4F6;
+    :root {
+      --bg: #050a14;
+      --surface: #0b1324;
+      --card: #101b32;
+      --card-elevated: #152442;
+      --cyan: #00d2ff;
+      --cyan-soft: rgba(0, 210, 255, 0.14);
+      --gold: #ffb800;
+      --gold-soft: rgba(255, 184, 0, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 20px;
+      --max-w: 1200px;
     }
-    html[dir="rtl"] {
-      font-family: 'Readex Pro', 'Plus Jakarta Sans', sans-serif;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(950px 520px at 85% -8%, rgba(0, 210, 255, 0.14), transparent 60%),
+        radial-gradient(760px 440px at 12% 14%, rgba(255, 184, 0, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    html[dir="ltr"] {
-      font-family: 'Plus Jakarta Sans', 'Readex Pro', sans-serif;
+
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-    h1, h2, h3, .font-display {
-      font-family: 'Outfit', 'Readex Pro', sans-serif;
-      text-wrap: balance;
+
+    html[lang="zh"] body {
+      font-family: 'Noto Sans SC', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
-      50% { box-shadow: 0 0 25px 6px rgba(34, 211, 238, 0.2); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 10, 20, 0.88);
+      border-bottom: 1px solid var(--border);
     }
-    .vip-pulse {
-      animation: pulseGlow 3s infinite;
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      position: relative;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
     }
-    .float-smooth {
-      animation: floatSlow 5s ease-in-out infinite;
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #1d4ed8);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(0, 210, 255, 0.25);
+      flex-shrink: 0;
     }
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.08rem;
+      letter-spacing: 0.2px;
     }
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 184, 0, 0.38);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
-    .card-lift {
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
     }
-    .card-lift:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 32px -10px rgba(34, 211, 238, 0.22);
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .vip-pulse,
-      .float-smooth,
-      .reveal-item,
-      .card-lift {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .pill-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .pill-btn.cyan { color: var(--cyan); border-color: rgba(0, 210, 255, 0.4); }
+
+    .lang-select {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select:focus { border-color: var(--cyan); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .hero { padding: 38px 0 26px; }
+
+    .hero-card {
+      border-radius: 26px;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      background:
+        radial-gradient(640px 340px at 18% 18%, rgba(0, 210, 255, 0.16), transparent 65%),
+        radial-gradient(520px 280px at 85% 80%, rgba(255, 184, 0, 0.13), transparent 65%),
+        linear-gradient(155deg, #0e1930 0%, #070d1b 100%);
+      padding: 36px 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: greenBlink 1.35s infinite ease-in-out;
+    }
+
+    @keyframes greenBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75), 0 0 10px #22c55e;
       }
+      50% {
+        opacity: 0.55;
+        transform: scale(1.18);
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0), 0 0 16px #4ade80;
+      }
+    }
+
+    .gold-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.4);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .trial-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+    .trial-wa-btn:hover {
+      background: #25D366;
+      color: #050a14;
+      transform: translateY(-1px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.75rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--cyan); }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      max-width: 590px;
+    }
+
+    .platforms-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .platform-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f8fafc;
+      background: rgba(16, 27, 50, 0.95);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 10px;
+      padding: 5px 11px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .trust-chip {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+      color: #050a14;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 210, 255, 0.28); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .hero-visual-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-showcase-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: rgba(16, 27, 50, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .metric-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    section { padding: 40px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .feature-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .tab-chip.active, .tab-chip:hover {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(0, 210, 255, 0.55);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .plan-card:hover { transform: translateY(-3px); border-color: rgba(0, 210, 255, 0.5); }
+
+    .plan-card.featured {
+      background: linear-gradient(170deg, #18294a 0%, #101b32 100%);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 14px 36px rgba(0, 210, 255, 0.12);
+    }
+
+    .plan-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-gold {
+      background: var(--gold);
+      color: #050a14;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .plan-name { font-size: 1.14rem; font-weight: 800; margin-bottom: 4px; }
+    .plan-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .price-now {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .price-old {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 0.88rem;
+    }
+
+    .price-dur { color: var(--muted); font-size: 0.85rem; }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      color: var(--cyan);
+      font-weight: 800;
+      margin-inline-end: 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 350px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+
+    .bouquets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .bouquet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bouquet-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bouquet-body {
+      padding: 16px 18px 18px;
+    }
+
+    .bouquet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .mini-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.77rem;
+      color: #cbd5e1;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+
+    .cmp-table th, .cmp-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    .cmp-table th {
+      background: var(--surface);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-check { color: var(--cyan); font-weight: 800; }
+
+    .guide-box {
+      background: var(--card);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #050a14;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+
+    label.field-lbl, span.field-lbl {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input-ctrl:focus { border-color: var(--cyan); }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .ticket-box {
+      margin-top: 14px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+    .ticket-box.show { display: block; }
+
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .toast-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: start;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 16px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 60;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.42);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .wa-float:hover {
+      transform: scale(1.06);
+      background: #20bd5a;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pay-logos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pay-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .checkout-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 740px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        inset-inline: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#070B14] text-[#F3F4F6] antialiased selection:bg-cyan-400 selection:text-[#070B14] overflow-x-hidden">
+<body>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-[#070B14]/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-3.5 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2 text-lg sm:text-xl font-bold tracking-tight text-white font-display whitespace-nowrap shrink-0">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#22D3EE]"></span>
-        <span>BE STREAM Digital</span>
-        <span class="text-[10px] sm:text-[11px] font-mono font-semibold text-cyan-300 border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 rounded hidden sm:inline-block">PREMIUM 4K</span>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>BE STREAM</span>
+          <span class="brand-tag">digital</span>
+        </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-neutral-300">
-        <a href="#apps" id="nav-apps" class="hover:text-white hover:underline underline-offset-8 decoration-cyan-400 transition-colors whitespace-nowrap shrink-0">Supported Apps</a>
-        <a href="#capabilities" id="nav-capabilities" class="hover:text-white hover:underline underline-offset-8 decoration-cyan-400 transition-colors whitespace-nowrap shrink-0">Capabilities</a>
-        <a href="#bouquets" id="nav-bouquets" class="hover:text-white hover:underline underline-offset-8 decoration-cyan-400 transition-colors whitespace-nowrap shrink-0">Channels &amp; VOD</a>
-        <a href="#pricing" id="nav-pricing" class="hover:text-white hover:underline underline-offset-8 decoration-cyan-400 transition-colors whitespace-nowrap shrink-0">Plans ($)</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#plans" data-i18n="navPlans">Plans</a>
+        <a href="#bouquets" data-i18n="navBouquets">Platforms & VOD</a>
+        <a href="#compare" data-i18n="navCompare">Comparison</a>
+        <a href="#guides" data-i18n="navGuides">Devices</a>
+        <a href="#order" data-i18n="navOrder">Order Now</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-[#070B14] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 shadow-lg shadow-cyan-500/20">
-          <span id="nav-cta">Subscribe or 24h Trial</span>
-          <span>↗</span>
-        </a>
+      <div class="nav-controls">
+        <button class="pill-btn cyan" id="currencyBtn" type="button">USD</button>
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+          <option value="fr">FR</option>
+          <option value="zh">中文</option>
+        </select>
+        <button class="menu-toggle" id="menuBtn" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
-
-    <!-- Compact Tablet & Mobile Quick Nav Row -->
-    <nav class="flex lg:hidden items-center justify-center flex-wrap gap-x-5 gap-y-1.5 px-4 py-2 border-t border-white/5 bg-[#0A101D]/80 text-xs font-medium text-neutral-300">
-      <a href="#apps" id="mnav-apps" class="hover:text-cyan-300 transition-colors">Supported Apps</a>
-      <a href="#capabilities" id="mnav-capabilities" class="hover:text-cyan-300 transition-colors">Capabilities</a>
-      <a href="#bouquets" id="mnav-bouquets" class="hover:text-cyan-300 transition-colors">Channels &amp; VOD</a>
-      <a href="#pricing" id="mnav-pricing" class="hover:text-cyan-300 transition-colors">Plans ($)</a>
-    </nav>
   </header>
 
   <main id="top">
-    <!-- Language & Status Utility Bar (No Blinking Dot) -->
-    <div class="border-b border-white/10 bg-[#0B111E]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2.5 text-xs text-neutral-400">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="hero-status">Official BE STREAM Digital Platform · +60,000 Live Channels · +100,000 Movies · +50,000 Series</span>
-          <span aria-hidden="true">·</span>
-          <a href="https://bestreamdigital.com" target="_blank" rel="noopener noreferrer" class="font-mono text-neutral-300 hover:text-cyan-300 transition-colors">bestreamdigital.com</a>
-        </div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="status-row">
+                <span class="live-pill"><span class="live-dot"></span><span data-i18n="serverOnline">Live & Active • Servers Online 99.9%</span></span>
+                <span class="gold-pill">4K UHD • Anti-Freeze</span>
+                <a class="trial-wa-btn" id="heroTrialBtn" href="https://wa.me/212664333328?text=Hello%20BE%20STREAM%20digital%2C%20I%20would%20like%20to%20request%20a%2024H%20Trial." target="_blank" rel="noopener noreferrer">
+                  <span>24H Trial</span>
+                  <span>↗</span>
+                </a>
+              </div>
+              <h1 data-i18n="heroTitle"><span>BE STREAM digital</span><br/>4K Live TV, Sports & Cinema Pass</h1>
+              <p data-i18n="heroSub">Over 18,000 live channels and 65,000+ movies & series in 4K with fast activation across Smart TVs, phones, and streaming boxes.</p>
 
-        <div role="group" aria-label="Language switcher" class="flex items-center gap-1 p-1 bg-[#121B2E] border border-white/10 rounded-lg">
-          <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-cyan-400 text-[#070B14]">English</button>
-          <button type="button" onclick="setLanguage('fr')" id="lang-btn-fr" class="px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-neutral-300 hover:text-white">Français</button>
-          <button type="button" onclick="setLanguage('ar')" id="lang-btn-ar" class="px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-neutral-300 hover:text-white">العربية</button>
-        </div>
-      </div>
-    </div>
+              <div class="platforms-strip" aria-label="Included Platforms">
+                <span class="platform-chip">Prime Video</span>
+                <span class="platform-chip">Shahid VIP</span>
+                <span class="platform-chip">STARZPLAY</span>
+                <span class="platform-chip">Peacock</span>
+                <span class="platform-chip">Disney+</span>
+              </div>
 
-    <!-- New Year 2027 Countdown Bar -->
-    <div id="ny-countdown-bar" class="border-b border-white/10 bg-[#090F1C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-neutral-200">
-          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span id="ny-label">Countdown to New Year 2027</span>
-          <span class="text-xs font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 px-2 py-0.5 rounded">BE STREAM Digital</span>
-        </div>
+              <div class="trust-strip">
+                <span class="trust-chip" data-i18n="trustInstant">✓ Fast Activation</span>
+                <span class="trust-chip" data-i18n="trustDevices">✓ Multi-Device Ready</span>
+                <span class="trust-chip" data-i18n="trustSupport">✓ Guided Onboarding</span>
+              </div>
 
-        <div id="ny-timer" dir="ltr" class="flex items-center gap-2 font-mono text-xs sm:text-sm">
-          <div class="px-2.5 py-1 rounded-md bg-[#0E1525] border border-white/10 text-center min-w-[56px]">
-            <div id="ny-days" class="font-bold text-cyan-300 tabular-nums">00</div>
-            <div id="ny-days-lbl" class="text-[10px] text-neutral-400">Days</div>
-          </div>
-          <span class="text-cyan-400 font-bold">:</span>
-          <div class="px-2.5 py-1 rounded-md bg-[#0E1525] border border-white/10 text-center min-w-[56px]">
-            <div id="ny-hours" class="font-bold text-white tabular-nums">00</div>
-            <div id="ny-hours-lbl" class="text-[10px] text-neutral-400">Hrs</div>
-          </div>
-          <span class="text-cyan-400 font-bold">:</span>
-          <div class="px-2.5 py-1 rounded-md bg-[#0E1525] border border-white/10 text-center min-w-[56px]">
-            <div id="ny-mins" class="font-bold text-white tabular-nums">00</div>
-            <div id="ny-mins-lbl" class="text-[10px] text-neutral-400">Min</div>
-          </div>
-          <span class="text-cyan-400 font-bold">:</span>
-          <div class="px-2.5 py-1 rounded-md bg-[#0E1525] border border-white/10 text-center min-w-[56px]">
-            <div id="ny-secs" class="font-bold text-emerald-400 tabular-nums">00</div>
-            <div id="ny-secs-lbl" class="text-[10px] text-neutral-400">Sec</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 1: Hero Section & High-Resolution 4K Visual Showcase -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 pb-16 lg:pt-16 lg:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Hero Text Column -->
-        <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
-          <div class="space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
-              <span>★</span>
-              <span id="hero-kicker">BE STREAM Digital · 4K Digital Television &amp; VOD · Worldwide</span>
-            </div>
-            <h1 id="hero-headline" class="font-display font-bold text-white tracking-tight leading-[1.15]" style="font-size: clamp(2.15rem, 3.6vw, 3.35rem);">
-              Uninterrupted 4K live television, global entertainment, and cinema on every screen
-            </h1>
-            <p id="hero-desc" class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
-              BE STREAM Digital delivers instant access to over 60,000 live global channels, over 100,000 on-demand movies, and over 50,000 complete series across all seasons.
-            </p>
-          </div>
-
-          <div class="space-y-5 pt-2">
-            <div class="flex flex-wrap items-center gap-4">
-              <button type="button" onclick="scrollToOrder('subscription')" class="vip-pulse inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#070B14] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer">
-                <span id="hero-primary-cta">Start Your Pass or Request 24h Trial</span>
-                <span>↘</span>
-              </button>
-              <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm sm:text-base font-medium text-neutral-200 bg-[#0E1525] border border-white/15 rounded-lg hover:border-cyan-400 hover:text-white transition-colors whitespace-nowrap shrink-0">
-                <span id="hero-secondary-cta">Direct Sales on WhatsApp</span>
-                <span>↗</span>
-              </a>
+              <div class="cta-row">
+                <a href="#order" class="btn-primary" data-i18n="heroCtaPrimary">Get Started Now</a>
+                <a class="btn-outline" id="ctaTrialBtn" href="https://wa.me/212664333328?text=Hello%20BE%20STREAM%20digital%2C%20I%20would%20like%20to%20request%20a%2024H%20Trial." target="_blank" rel="noopener noreferrer">24H Trial</a>
+                <a href="#plans" class="btn-outline" data-i18n="heroCtaSecondary">View Plans</a>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs text-neutral-400 pt-2" dir="ltr">
-              <span class="text-cyan-300 font-semibold">+60,000 Live Channels</span>
-              <span>·</span>
-              <span class="text-white font-medium">+100,000 Movies</span>
-              <span>·</span>
-              <span class="text-cyan-300 font-semibold">+50,000 Series</span>
-              <span>·</span>
-              <span>King 4k Player / IBO One / BoB Player</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Visual Showcase Column -->
-        <div class="lg:col-span-6 w-full float-smooth">
-          <div class="relative mx-auto w-full">
-            <div aria-hidden="true" class="pointer-events-none absolute -inset-3 sm:-inset-5 rounded-3xl bg-gradient-to-tr from-cyan-600/35 via-blue-600/30 to-sky-400/25 blur-2xl opacity-95"></div>
-
-            <div class="relative rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/15 p-2.5 sm:p-4 shadow-[0_24px_64px_-12px_rgba(8,145,178,0.35)]">
-              <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/15 bg-[#0A101D]">
-
-                <img
-                  src="image_generation_content/1063001596605489273"
-                  alt="BE STREAM Digital synchronized 4K streaming across TV, tablet, and smartphone"
-                  class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                  loading="eager"
-                />
-
-                <div class="hidden sm:flex flex-col gap-2.5 absolute top-12 right-4 z-10 w-36">
-                  <div class="relative h-20 rounded-lg overflow-hidden border border-white/20 shadow-lg bg-[#0B1220]">
-                    <img src="image_generation_content/2559236274242280802" alt="BE STREAM Digital 4K VOD interface" class="w-full h-full object-cover" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-2">
-                      <span class="text-[10px] font-mono font-bold text-cyan-300" dir="ltr">+100K MOVIES 4K</span>
-                    </div>
-                  </div>
-                  <div class="relative h-20 rounded-lg overflow-hidden border border-white/20 shadow-lg bg-[#0B1220]">
-                    <img src="image_generation_content/10213984793203817650" alt="BE STREAM Digital living room cinema setup" class="w-full h-full object-cover" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-2">
-                      <span class="text-[10px] font-mono font-bold text-sky-300" dir="ltr">+50K SERIES VOD</span>
-                    </div>
-                  </div>
+            <div class="hero-visual-stack">
+              <img
+                class="hero-showcase-img"
+                src="https://awolvision.com/cdn/shop/articles/small-home-theater-ideas-dark-cinema-room.webp?v=1785393498&width=1024"
+                alt="4K Home Theater & Smart TV Setup"
+              />
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-val">+18,000</div>
+                  <div class="metric-lbl" data-i18n="metricChannels">Live Global & Arabic Channels</div>
                 </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/55"></div>
-
-                <div dir="ltr" class="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-5 flex items-center justify-between gap-2 z-10">
-                  <div class="flex items-center gap-2 bg-black/65 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                    <span class="font-display text-xs sm:text-sm font-bold tracking-wider text-white">
-                      BE STREAM Digital · bestreamdigital.com
-                    </span>
-                  </div>
-                  <span class="text-[10px] sm:text-xs font-mono text-cyan-300 bg-black/65 backdrop-blur-md px-2.5 py-1 rounded-full border border-cyan-400/30">
-                    +60K LIVE · +100K MOVIES · +50K SERIES
-                  </span>
+                <div class="metric-box">
+                  <div class="metric-val">+65,000</div>
+                  <div class="metric-lbl" data-i18n="metricVod">4K Movies & Series VOD</div>
                 </div>
-
-                <div class="absolute inset-x-3 bottom-9 sm:inset-x-5 sm:bottom-10 z-10 flex flex-col items-start gap-2.5 sm:gap-3">
-                  <div class="space-y-1 text-start">
-                    <p id="screen-title" class="text-base sm:text-xl md:text-2xl font-bold text-white font-display drop-shadow">
-                      Ultimate Digital Streaming — 99.95% Uptime
-                    </p>
-                    <p dir="ltr" class="text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-cyan-300">
-                      KING 4K PLAYER · IBO ONE · BOB PLAYER · IBO PLAYER · IBOX
-                    </p>
-                  </div>
-
-                  <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#070B14] bg-cyan-400 hover:bg-cyan-300 rounded-lg shadow-[0_8px_24px_rgba(34,211,238,0.35)] transition-all whitespace-nowrap shrink-0">
-                    <span id="screen-cta">Request 24h Trial / Order Now</span>
-                    <span>↗</span>
-                  </a>
+                <div class="metric-box">
+                  <div class="metric-val">4K / 60fps</div>
+                  <div class="metric-lbl" data-i18n="metricStability">Smooth High-Bitrate Stream</div>
                 </div>
-
-                <div dir="ltr" class="absolute bottom-2.5 right-3 sm:bottom-3 sm:right-5 z-10 text-right">
-                  <span class="text-[10px] sm:text-xs font-medium tracking-wide text-cyan-300 drop-shadow">
-                    © 2026 BE STREAM Digital · bestreamdigital.com
-                  </span>
+                <div class="metric-box">
+                  <div class="metric-val">5 - 15 min</div>
+                  <div class="metric-lbl" data-i18n="metricSpeed">Fast Setup & Delivery</div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- 4-Column Quantitative KPI Strip -->
-      <div id="hero-metrics" class="mt-12 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
     </section>
 
-    <!-- Section 2: Supported Official Apps -->
-    <section id="apps" class="border-t border-white/10 bg-[#0A0F1A] py-14 lg:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-2.5">
-            <p id="apps-kicker" class="text-xs font-medium text-cyan-300">Certified Player Ecosystem</p>
-            <h2 id="apps-title" class="text-2xl sm:text-3xl font-bold text-white font-display tracking-tight">
-              Supported Apps — Officially Powered by BE STREAM Digital
-            </h2>
-            <p id="apps-subtitle" class="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              Seamless compatibility and instant remote MAC/Xtream activation across all smart TVs and devices.
-            </p>
-          </div>
-          <div dir="ltr" class="text-xs font-mono text-cyan-300 bg-[#10192B] border border-white/10 px-4 py-2 rounded-lg tracking-wide">
-            King 4k Player · IBO One · BoB Player · ORA Player · IBO Player · IBOX Player
+    <section id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="whyTitle">Why BE STREAM digital</h2>
+            <p data-i18n="whySub">Built for smooth playback, organized categories, and hassle-free setup</p>
           </div>
         </div>
-
-        <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div class="features-grid" id="highlightsGrid"></div>
       </div>
     </section>
 
-    <!-- Section 3: Core Capabilities -->
-    <section id="capabilities" class="border-t border-white/10 bg-[#0B111E] py-16 lg:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
-        <div class="max-w-3xl space-y-3">
-          <p id="cap-kicker" class="text-xs font-medium text-cyan-300 tracking-wide">Streaming Architecture &amp; Quality</p>
-          <h2 id="cap-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-display tracking-tight">
-            Why viewers choose BE STREAM Digital as their primary television platform
-          </h2>
-          <p id="cap-subtitle" class="text-sm sm:text-base text-neutral-300 leading-relaxed">
-            Engineered to eliminate buffering and latency with ultra-clean 4K HDR video and audio routing.
-          </p>
+    <section id="plans">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="plansTitle">Subscription Plans</h2>
+            <p data-i18n="plansSub">Clear pricing in USD and EUR with regular content updates</p>
+          </div>
         </div>
 
-        <div id="cap-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div class="tabs-row" id="planFilters">
+          <button class="tab-chip active" data-filter="all" data-i18n="filterAll">All</button>
+          <button class="tab-chip" data-filter="pro" data-i18n="filterPro">4K Pro</button>
+          <button class="tab-chip" data-filter="essential" data-i18n="filterEssential">Essential</button>
+          <button class="tab-chip" data-filter="family" data-i18n="filterFamily">Family (2 Devices)</button>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
       </div>
     </section>
 
-    <!-- Section 4: Interactive Bouquets -->
-    <section id="bouquets" class="py-16 lg:py-24 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
-            <p id="bouquets-kicker" class="text-xs font-medium text-cyan-300 tracking-wide">Channel &amp; VOD Directory</p>
-            <h2 id="bouquets-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-display tracking-tight">
-              Explore Bouquets Available on BE STREAM Digital
-            </h2>
-            <p id="bouquets-subtitle" class="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              Select a category to preview our +60,000 live channels, +100,000 movies, and +50,000 series.
-            </p>
+    <section id="bouquets">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="bouquetsTitle">Platforms, Channels & VOD Bouquets</h2>
+            <p data-i18n="bouquetsSub">Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+, Sports & 4K Cinema</p>
           </div>
+          <input type="search" class="search-box" id="bouquetSearch" placeholder="Search Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+..." />
         </div>
 
-        <div id="category-tabs" class="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#0E1525] border border-white/10 rounded-lg w-fit"></div>
-        <div id="bouquets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div class="tabs-row" id="bouquetFilters">
+          <button class="tab-chip active" data-cat="all" data-i18n="filterAll">All</button>
+          <button class="tab-chip" data-cat="platforms" data-i18n="catPlatforms">Streaming Platforms</button>
+          <button class="tab-chip" data-cat="sports" data-i18n="catSports">Sports</button>
+          <button class="tab-chip" data-cat="cinema" data-i18n="catCinema">Cinema 4K</button>
+          <button class="tab-chip" data-cat="arabic" data-i18n="catArabic">Moroccan & Arabic</button>
+          <button class="tab-chip" data-cat="kids" data-i18n="catKids">Kids & Docs</button>
+        </div>
+
+        <div class="bouquets-grid" id="bouquetsGrid"></div>
       </div>
     </section>
 
-    <!-- Section 5: Dollar Pricing Plans ($19 / $29 / $49 / $89) -->
-    <section id="pricing" class="py-16 lg:py-24 border-t border-white/10 bg-[#0B111E]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
-            <p id="pricing-kicker" class="text-xs font-medium text-cyan-300 tracking-wide">Official Plans in USD ($)</p>
-            <h2 id="pricing-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-display tracking-tight">
-              Choose your official BE STREAM Digital pass in USD ($)
-            </h2>
-            <p id="pricing-subtitle" class="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              Full access to all live channels (+60,000), movies (+100,000), series (+50,000), and 24/7 support.
-            </p>
-          </div>
-          <div class="text-xs font-mono text-cyan-300 bg-[#121B2E] border border-white/10 px-4 py-2 rounded-lg" dir="ltr">
-            3M: $19 · 6M: $29 · 12M: $49 · Family 2 Devices: $89
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="compareTitle">Plan Comparison</h2>
+            <p data-i18n="compareSub">Compare quality, simultaneous devices, and pricing at a glance</p>
           </div>
         </div>
-
-        <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+        <div class="table-wrap">
+          <table class="cmp-table" id="compareTable"></table>
+        </div>
       </div>
     </section>
 
-    <!-- Section 6: Official Permanent WhatsApp Links & Instant Order Form -->
-    <section id="order" class="py-16 lg:py-24 border-t border-white/10 bg-gradient-to-b from-[#0B111E] to-[#070B14]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
-        <div class="max-w-3xl space-y-3">
-          <p id="order-kicker" class="text-xs font-medium text-cyan-300 tracking-wide">Instant Activation &amp; Official Permanent Channels</p>
-          <h2 id="order-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-display">
-            Get your BE STREAM Digital pass or connect with Sales &amp; Support
-          </h2>
-          <p id="order-desc" class="text-sm sm:text-base text-neutral-300 leading-relaxed">
-            Submit your request via the instant form or connect through our official WhatsApp channels.
-          </p>
-        </div>
-
-        <!-- Permanent WhatsApp & Website Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-xl border border-cyan-400/30 bg-[#0E1525] flex flex-col justify-between space-y-5 shadow-lg card-lift">
-            <div class="space-y-2">
-              <div id="sales-card-title" class="text-cyan-300 text-xs font-semibold">Sales &amp; Subscriptions Department</div>
-              <p class="text-xs text-neutral-300 font-mono" dir="ltr">@bestreamdigital.sales</p>
-              <p id="sales-card-sub" class="text-xs text-neutral-400">For new subscriptions and instant 24h trial requests</p>
-            </div>
-            <div class="space-y-2.5 pt-2">
-              <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-bold text-[#070B14] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors">
-                <span dir="ltr">bestreamdigital.com/wa</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-xl border border-white/10 bg-[#0E1525] flex flex-col justify-between space-y-5 shadow-lg card-lift">
-            <div class="space-y-2">
-              <div id="support-card-title" class="text-cyan-300 text-xs font-semibold">Technical Support &amp; App Activation</div>
-              <p class="text-xs text-neutral-300 font-mono" dir="ltr">@bestreamdigital.support</p>
-              <p id="support-card-sub" class="text-xs text-neutral-400">For app setup (King 4k Player / IBO One / BoB Player) and technical assistance</p>
-            </div>
-            <div class="space-y-2.5 pt-2">
-              <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-white bg-white/10 rounded-lg hover:bg-white/15 transition-colors">
-                <span dir="ltr">@bestreamdigital.support</span>
-                <span>↗</span>
-              </a>
-              <a href="https://wa.me/212664333328" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-neutral-200 bg-[#070B14] border border-white/10 rounded-lg hover:border-cyan-400/50 transition-colors">
-                <span id="encrypted-support-label" dir="ltr">WhatsApp 212664333328</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-xl border border-white/10 bg-[#0E1525] flex flex-col justify-between space-y-5 shadow-lg card-lift">
-            <div class="space-y-2">
-              <div id="email-card-title" class="text-cyan-300 text-xs font-semibold">Official Website &amp; Direct Line</div>
-              <p class="text-xs text-neutral-300 font-mono" dir="ltr">bestreamdigital.com</p>
-              <p id="email-card-sub" class="text-xs text-neutral-400">24/7 official portal &amp; client inquiries</p>
-            </div>
-            <div class="space-y-2.5 pt-2">
-              <a href="https://bestreamdigital.com" target="_blank" rel="noopener noreferrer" dir="ltr" class="w-full inline-flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-mono font-semibold text-cyan-300 bg-[#070B14] border border-cyan-400/40 rounded-lg hover:border-cyan-400 transition-colors">
-                <span>bestreamdigital.com</span>
-                <span>↗</span>
-              </a>
-            </div>
+    <section id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="guidesTitle">Supported Devices & Setup Guide</h2>
+            <p data-i18n="guidesSub">Works smoothly on Smart TV, Android, Apple & Fire TV Stick</p>
           </div>
         </div>
 
-        <!-- Interactive USD Order Form -->
-        <div class="p-6 sm:p-10 rounded-2xl border border-cyan-400/40 bg-[#0E1525] shadow-2xl">
-          <div class="mb-6">
-            <h3 id="form-heading" class="text-lg sm:text-xl font-bold text-white font-display">Fast Activation Form via Official WhatsApp (@bestreamdigital.sales)</h3>
-            <p id="form-subheading" class="text-xs sm:text-sm text-neutral-400 mt-1">Choose your pass and preferred player to automatically format your activation message.</p>
-          </div>
+        <div class="tabs-row" id="deviceTabs"></div>
+        <div class="guide-box" id="guideContent"></div>
+      </div>
+    </section>
 
-          <form id="order-form" onsubmit="submitOrderForm(event)" class="space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-              <button type="button" onclick="selectPlan('trial', 'Test 24h')" id="plan-btn-trial" class="p-4 rounded-lg border text-start transition-colors cursor-pointer bg-[#070B14] border-white/10 text-neutral-300">
-                <div class="text-xs font-semibold" id="form-plan-trial-label">24h Free Trial</div>
-                <div class="text-base font-bold font-mono text-emerald-400">Test 24h</div>
-              </button>
-              <button type="button" onclick="selectPlan('3m', '$19')" id="plan-btn-3m" class="p-4 rounded-lg border text-start transition-colors cursor-pointer bg-[#070B14] border-white/10 text-neutral-300">
-                <div class="text-xs font-semibold" id="form-plan-3m-label">3 Months</div>
-                <div class="text-lg font-bold font-mono text-cyan-300 tabular-nums">$19</div>
-              </button>
-              <button type="button" onclick="selectPlan('6m', '$29')" id="plan-btn-6m" class="p-4 rounded-lg border text-start transition-colors cursor-pointer bg-[#070B14] border-white/10 text-neutral-300">
-                <div class="text-xs font-semibold" id="form-plan-6m-label">6 Months</div>
-                <div class="text-lg font-bold font-mono text-cyan-300 tabular-nums">$29</div>
-              </button>
-              <button type="button" onclick="selectPlan('12m', '$49')" id="plan-btn-12m" class="p-4 rounded-lg border text-start transition-colors cursor-pointer bg-cyan-400/15 border-cyan-400 text-white">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span id="form-plan-12m-label">12 Months</span>
-                  <span class="text-[10px] font-mono text-cyan-300">★ VIP 4K</span>
-                </div>
-                <div class="text-lg font-bold font-mono text-cyan-300 tabular-nums">$49</div>
-              </button>
-              <button type="button" onclick="selectPlan('family', '$89')" id="plan-btn-family" class="p-4 rounded-lg border text-start transition-colors cursor-pointer bg-[#070B14] border-white/10 text-neutral-300">
-                <div class="text-xs font-semibold" id="form-plan-family-label">Family 2 Devices</div>
-                <div class="text-lg font-bold font-mono text-cyan-300 tabular-nums">$89</div>
-              </button>
+    <section id="order">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="orderTitle">Order Your Subscription</h2>
+            <p data-i18n="orderSub">Select your plan, optional add-ons, and device to prepare your order ticket</p>
+          </div>
+        </div>
+
+        <div class="checkout-grid">
+          <form class="panel form-grid" id="orderForm">
+            <div>
+              <label class="field-lbl" for="planSelect" data-i18n="lblPlan">1. Select Package</label>
+              <select class="input-ctrl" id="planSelect"></select>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-1.5">
-                <label id="label-name" for="input-name" class="block text-xs font-medium text-neutral-300">Full Name</label>
-                <input id="input-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 text-sm bg-[#070B14] border border-white/15 rounded-lg text-white placeholder:text-neutral-500 focus:outline-none focus:border-cyan-400" />
+            <div>
+              <span class="field-lbl" data-i18n="lblAddons">2. Optional Add-ons</span>
+              <div class="form-grid" id="addonsContainer"></div>
+            </div>
+
+            <div>
+              <label class="field-lbl" for="deviceSelect" data-i18n="lblDevice">3. Primary Device</label>
+              <select class="input-ctrl" id="deviceSelect"></select>
+            </div>
+
+            <div>
+              <label class="field-lbl" for="paymentSelect" data-i18n="lblPayment">4. Payment Method</label>
+              <select class="input-ctrl" id="paymentSelect"></select>
+            </div>
+
+            <div>
+              <label class="field-lbl" for="customerName" data-i18n="lblName">Full Name</label>
+              <input class="input-ctrl" id="customerName" type="text" required placeholder="e.g. Youssef Alami" />
+            </div>
+
+            <div>
+              <label class="field-lbl" for="customerContact" data-i18n="lblContact">WhatsApp Number or Email</label>
+              <input class="input-ctrl" id="customerContact" type="text" required placeholder="+212 6XX XXX XXX / email@example.com" />
+            </div>
+
+            <div>
+              <label class="field-lbl" for="orderNotes" data-i18n="lblNotes">Notes or App MAC Address (Optional)</label>
+              <textarea class="input-ctrl" id="orderNotes" rows="2" placeholder="IBO Player / King 4k Player / MAC..."></textarea>
+            </div>
+
+            <div class="summary-row">
+              <strong data-i18n="lblTotal">Total Due:</strong>
+              <strong style="color: var(--cyan); font-size: 1.45rem;" id="totalPriceDisplay">$49</strong>
+            </div>
+
+            <button class="btn-primary" type="submit" data-i18n="btnSubmitOrder">Generate Order Ticket</button>
+
+            <div class="ticket-box" id="ticketBox">
+              <strong id="ticketTitle"></strong>
+              <p id="ticketBody" style="font-size: 0.88rem; color: #e2e8f0; margin-top: 6px; white-space: pre-line;"></p>
+              <div class="ticket-actions">
+                <a class="btn-primary" id="emailSendBtn" href="#" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="btnEmail">Send via Email</a>
+                <a class="btn-outline" id="waSendBtn" href="#" target="_blank" rel="noopener noreferrer" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="btnWhatsapp">Send on WhatsApp</a>
+                <button class="pill-btn" id="copyTicketBtn" type="button" data-i18n="btnCopy">Copy Ticket</button>
               </div>
-              <div class="space-y-1.5">
-                <label id="label-device" for="input-device" class="block text-xs font-medium text-neutral-300">Device Type (Smart TV / Box / Mobile)</label>
-                <input id="input-device" type="text" required placeholder="Samsung TV / LG / Android TV / iPhone..." class="w-full px-4 py-3 text-sm bg-[#070B14] border border-white/15 rounded-lg text-white placeholder:text-neutral-500 focus:outline-none focus:border-cyan-400" />
-              </div>
+              <div class="toast-msg" id="toastMsg"></div>
             </div>
-
-            <div class="space-y-1.5">
-              <label id="label-app" for="input-app" class="block text-xs font-medium text-neutral-300">Preferred Official App</label>
-              <select id="input-app" class="w-full px-4 py-3 text-sm bg-[#070B14] border border-white/15 rounded-lg text-white focus:outline-none focus:border-cyan-400 cursor-pointer">
-                <option value="King 4k Player">King 4k Player (Recommended 4K)</option>
-                <option value="IBO One">IBO One</option>
-                <option value="BoB Player">BoB Player</option>
-                <option value="ORA Player">ORA Player</option>
-                <option value="IBO Player">IBO Player</option>
-                <option value="IBOX Player">IBOX Player</option>
-              </select>
-            </div>
-
-            <button type="submit" id="submit-order-btn" class="w-full py-4 px-6 text-sm sm:text-base font-bold text-[#070B14] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors cursor-pointer shadow-lg shadow-cyan-500/20">
-              Confirm Request via Official WhatsApp (@bestreamdigital.sales) ↗
-            </button>
           </form>
+
+          <div class="panel" style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 data-i18n="payTitle">Accepted Payment Methods</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;" data-i18n="paySub">Fast activation after confirmation with technical setup guidance.</p>
+            <div class="form-grid" id="paymentBadgesList"></div>
+            <div style="margin-top: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; gap: 6px;">
+              <div style="font-weight: 800;" data-i18n="supportTitle">Direct Support & Sales</div>
+              <div style="color: var(--cyan); font-size: 0.9rem;">contact@bestreamdigital.com</div>
+              <div style="color: #e2e8f0; font-size: 0.86rem;">@bestreamdigital.sales • @bestreamdigital.support</div>
+              <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-size: 0.86rem;">bestreamdigital.com/wa ↗</a>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+            <p data-i18n="faqSub">Clear answers on activation, internet speed, and devices</p>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
       </div>
     </section>
   </main>
 
-  <!-- Floating Quick Access WhatsApp Bar (Direct Customer Number in Bottom Corner) -->
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2">
-    <a href="https://wa.me/212664333328?text=Bonjour%20BE%20STREAM%20Digital%2C%20je%20souhaite%20commander%20ou%20demander%20un%20essai%2024h." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 212664333328" class="flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-[0_10px_30px_rgba(16,185,129,0.45)] border border-emerald-400/40 transition-all hover:scale-105">
-      <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-      <span dir="ltr">212664333328</span>
-    </a>
-  </div>
+  <a
+    id="floatWaBtn"
+    href="https://wa.me/212664333328?text=Hello%20BE%20STREAM%20digital%2C%20I%20would%20like%20to%20request%20a%2024H%20Trial."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-[#05080F] py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
-      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-xl">
-          <div class="text-lg font-bold tracking-tight text-white font-display">
-            BE STREAM Digital <span class="text-xs font-mono text-cyan-300">PREMIUM 4K Global</span>
-          </div>
-          <p id="footer-desc" class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Official BE STREAM Digital platform (+60,000 live channels, +100,000 movies, +50,000 series) supporting Arabic, French, and English.
-          </p>
+  <footer>
+    <div class="container footer-stack">
+      <div class="footer-row">
+        <div>
+          <strong>BE STREAM digital</strong> — <span data-i18n="footerTag">Digital Streaming & IPTV Subscriptions Platform</span>
+          <div style="margin-top: 4px; font-size: 0.82rem; color: #cbd5e1;" data-i18n="copyrightText">© 2026 BE STREAM digital. All rights reserved.</div>
         </div>
-        <div dir="ltr" class="flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-300">
-          <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">@bestreamdigital.sales</a>
-          <span>·</span>
-          <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">@bestreamdigital.support</a>
-          <span>·</span>
-          <a href="https://wa.me/212664333328" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors">wa.me/212664333328</a>
-          <span>·</span>
-          <a href="https://bestreamdigital.com" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">bestreamdigital.com</a>
-        </div>
+        <div>contact@bestreamdigital.com • @bestreamdigital.sales • @bestreamdigital.support</div>
       </div>
 
-      <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
-        <span id="footer-rights">All rights reserved © 2026 BE STREAM Digital · bestreamdigital.com</span>
-        <div class="flex items-center gap-4">
-          <button type="button" onclick="setLanguage('en')" class="hover:text-white cursor-pointer">English</button>
-          <span>·</span>
-          <button type="button" onclick="setLanguage('fr')" class="hover:text-white cursor-pointer">Français</button>
-          <span>·</span>
-          <button type="button" onclick="setLanguage('ar')" class="hover:text-white cursor-pointer">العربية</button>
-        </div>
+      <div class="pay-logos-bar" aria-label="Payment Logos">
+        <span class="pay-logo-badge" style="color: #60a5fa;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10h2l1.5 5 1.5-5h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>VISA</span>
+        </span>
+        <span class="pay-logo-badge" style="color: #f97316;">
+          <svg width="18" height="16" viewBox="0 0 28 20" fill="none">
+            <circle cx="10" cy="10" r="7" fill="#ef4444" fill-opacity="0.9"/>
+            <circle cx="18" cy="10" r="7" fill="#f59e0b" fill-opacity="0.9"/>
+          </svg>
+          <span>Mastercard</span>
+        </span>
+        <span class="pay-logo-badge" style="color: #34d399;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9h-9V3z"/></svg>
+          <span>Google Pay</span>
+        </span>
+        <span class="pay-logo-badge" style="color: #f8fafc;">
+          <svg width="15" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.7 1.4-2.8 1.5-2.9-.8-1.2-2.1-1.4-2.6-1.4-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.5-.7-1.3 0-2.5.8-3.1 2-1.3 2.3-.3 5.7.9 7.6.6.9 1.4 2 2.4 1.9 1 0 1.3-.6 2.5-.6 1.2 0 1.5.6 2.5.6 1 0 1.7-.9 2.3-1.8.7-1 1-2 1-2.1-.1 0-1.8-.7-1.8-2.9zM14.3 6.6c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.1-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.2-1z"/></svg>
+          <span>Apple Pay</span>
+        </span>
+        <span class="pay-logo-badge" style="color: #fbbf24;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h4a2 2 0 0 1 0 4h-4V8zm0 4h4.5a2 2 0 0 1 0 4H10v-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>BTC</span>
+        </span>
+        <span class="pay-logo-badge" style="color: #22d3ee;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,3 21,9 12,15 3,9" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="15" x2="12" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+          <span>USDT</span>
+        </span>
       </div>
     </div>
   </footer>
 
-  <!-- Complete Multilingual State, Countdown & Interactive Logic -->
   <script>
-    let currentLang = 'en';
-    let currentCategory = 'all';
-    let currentPlan = '12 Months ($49)';
+    const WHATSAPP_NUMBER = '212664333328';
 
-    const OFFICIAL_APPS = [
-      { name: 'King 4k Player', spec: '4K UHD · HDR10 · Dolby Vision', badge: 'Featured 4K' },
-      { name: 'IBO One', spec: 'Smart TV · Android TV · Fire Stick', badge: 'Ultra Fast' },
-      { name: 'BoB Player', spec: 'Multi-Screen · Smooth EPG & Catch-up', badge: 'HD / 4K' },
-      { name: 'ORA Player', spec: 'Instant MAC & Xtream Activation', badge: 'Certified' },
-      { name: 'IBO Player', spec: 'Samsung · LG · Android · Google TV', badge: 'Popular' },
-      { name: 'IBOX Player', spec: 'TV Boxes · Tablets · Mobile Devices', badge: 'Stable' },
-    ];
-
-    const HERO_METRICS = [
-      { value: '+60,000', label: { en: 'Live TV Channels', fr: 'Chaînes TV en Direct', ar: 'قناة بث مباشر' } },
-      { value: '+100,000', label: { en: 'On-Demand Movies', fr: 'Films à la Demande', ar: 'فيلم حسب الطلب' } },
-      { value: '+50,000', label: { en: 'Complete Series', fr: 'Séries Complètes', ar: 'مسلسل كامل المواسم' } },
-      { value: '99.95%', label: { en: 'Server Uptime', fr: 'Disponibilité Serveurs', ar: 'استقرار الخوادم' } },
-    ];
-
-    const CAPABILITIES = [
-      {
-        title: { en: 'Zero-Freeze 4K Routing', fr: 'Routage 4K Sans Coupure', ar: 'بث 4K مستقر دون تقطيع' },
-        desc: {
-          en: 'High-capacity CDN nodes engineered for peak live viewing hours across every region.',
-          fr: 'Nœuds CDN haute capacité conçus pour les heures de pointe dans toutes les régions.',
-          ar: 'خوادم عالية السعة مصممة لتحمل أوقات الذروة بسلاسة في مختلف المناطق.'
-        },
-        tag: '4K HDR · 60FPS'
-      },
-      {
-        title: { en: 'Massive VOD & Series Library', fr: 'Bibliothèque VOD & Séries Géante', ar: 'مكتبة ضخمة للأفلام والمسلسلات' },
-        desc: {
-          en: 'Daily updates across +100,000 movies and +50,000 series with multi-language audio and subtitles.',
-          fr: 'Mises à jour quotidiennes sur +100 000 films et +50 000 séries avec audio et sous-titres.',
-          ar: 'تحديثات مستمرة لمكتبة تضم +100,000 فيلم و+50,000 مسلسل بجودة عالية.'
-        },
-        tag: '+150K VOD TITLES'
-      },
-      {
-        title: { en: 'Instant Multi-Device Setup', fr: 'Activation Multi-Écrans Instantanée', ar: 'تفعيل فوري على كافة الأجهزة' },
-        desc: {
-          en: 'Works effortlessly on Smart TVs, Android TV, TV Boxes, smartphones, and tablets.',
-          fr: 'Fonctionne facilement sur Smart TV, Android TV, boîtiers TV, smartphones et tablettes.',
-          ar: 'يعمل بكفاءة على الشاشات الذكية وأجهزة أندرويد والهواتف والتابلت.'
-        },
-        tag: 'INSTANT ACTIVATION'
-      }
-    ];
-
-    const BOUQUETS = [
-      {
-        category: 'live',
-        title: { en: 'Global & Regional Live TV', fr: 'Chaînes Mondiales & Régionales', ar: 'قنوات البث المباشر العالمية والعربية' },
-        count: '+60,000 Channels',
-        desc: {
-          en: 'International news, entertainment, family, and regional channels in FHD and 4K.',
-          fr: 'Chaînes internationales, divertissement, famille et régionales en FHD et 4K.',
-          ar: 'قنوات إخبارية وترفيهية وعائلية وعربية وعالمية بجودات FHD و4K.'
-        }
-      },
-      {
-        category: 'movies',
-        title: { en: 'Cinema & 4K Movies VOD', fr: 'Cinéma & Films VOD 4K', ar: 'أفلام السينما ومكتبة 4K' },
-        count: '+100,000 Movies',
-        desc: {
-          en: 'Latest cinema releases, classics, and categorized collections updated regularly.',
-          fr: 'Dernières sorties cinéma, classiques et collections organisées mises à jour régulièrement.',
-          ar: 'أحدث الإصدارات السينمائية والمكتبات المتنوعة مع تحديثات متواصلة.'
-        }
-      },
-      {
-        category: 'series',
-        title: { en: 'Complete Series & Seasons', fr: 'Séries & Saisons Complètes', ar: 'المسلسلات والمواسم الكاملة' },
-        count: '+50,000 Series',
-        desc: {
-          en: 'Full seasons of trending international, Arabic, and dramatic series ready to binge.',
-          fr: 'Saisons complètes des séries populaires internationales, arabes et dramatiques.',
-          ar: 'مواسم كاملة من المسلسلات العالمية والعربية والدرامية الجاهزة للمشاهدة.'
-        }
-      }
-    ];
-
-    const PRICING_PLANS = [
-      {
-        id: '3m',
-        name: { en: '3 Months Pass', fr: 'Pass 3 Mois', ar: 'باقة 3 أشهر' },
-        price: '$19',
-        period: { en: '/ 3 months', fr: '/ 3 mois', ar: '/ 3 أشهر' },
-        badge: { en: 'Standard', fr: 'Standard', ar: 'أساسية' },
-        features: {
-          en: ['+60,000 Live Channels', '+100,000 Movies & +50,000 Series', '4K / FHD / HD Quality', '24/7 Support (@bestreamdigital.support)'],
-          fr: ['+60 000 Chaînes en Direct', '+100 000 Films & +50 000 Séries', 'Qualité 4K / FHD / HD', 'Support 24/7 (@bestreamdigital.support)'],
-          ar: ['+60,000 قناة بث مباشر', '+100,000 فيلم و+50,000 مسلسل', 'جودة 4K / FHD / HD', 'دعم فني متواصل (@bestreamdigital.support)']
-        },
-        featured: false
-      },
-      {
-        id: '6m',
-        name: { en: '6 Months Pass', fr: 'Pass 6 Mois', ar: 'باقة 6 أشهر' },
-        price: '$29',
-        period: { en: '/ 6 months', fr: '/ 6 mois', ar: '/ 6 أشهر' },
-        badge: { en: 'Most Popular', fr: 'Populaire', ar: 'الأكثر طلباً' },
-        features: {
-          en: ['+60,000 Live Channels', '+100,000 Movies & +50,000 Series', '4K HDR & Multi-Device Ready', 'Priority Support (@bestreamdigital.support)'],
-          fr: ['+60 000 Chaînes en Direct', '+100 000 Films & +50 000 Séries', '4K HDR & Multi-Écrans', 'Support Prioritaire (@bestreamdigital.support)'],
-          ar: ['+60,000 قناة بث مباشر', '+100,000 فيلم و+50,000 مسلسل', 'جودة 4K HDR وتوافق واسع', 'دعم فني سريع (@bestreamdigital.support)']
-        },
-        featured: false
-      },
-      {
-        id: '12m',
-        name: { en: '12 Months VIP Pass', fr: 'Pass 12 Mois VIP', ar: 'باقة 12 شهراً VIP' },
-        price: '$49',
-        period: { en: '/ 12 months', fr: '/ 12 mois', ar: '/ 12 شهراً' },
-        badge: { en: 'Best Annual Value', fr: 'Meilleure Offre Annuelle', ar: 'أفضل قيمة سنوية' },
-        features: {
-          en: ['Full Year Access (+60K Live / +150K VOD)', 'King 4k Player / IBO One / BoB Player', '4K Ultra HD Priority Routing', 'Dedicated Support (@bestreamdigital.support)'],
-          fr: ['Accès Année Complète (+60K Live / +150K VOD)', 'King 4k Player / IBO One / BoB Player', 'Routage Prioritaire 4K Ultra HD', 'Support Dédié (@bestreamdigital.support)'],
-          ar: ['اشتراك سنوي كامل (+60 ألف مباشر / +150 ألف VOD)', 'توافق مع King 4k Player و IBO One و BoB Player', 'أولوية بث 4K Ultra HD', 'دعم فني متواصل (@bestreamdigital.support)']
-        },
-        featured: true
-      },
-      {
-        id: 'family',
-        name: { en: 'Family Pass (2 Devices)', fr: 'Offre Famille (2 Appareils)', ar: 'عرض عائلي (جهازين)' },
-        price: '$89',
-        period: { en: '/ 2 devices', fr: '/ 2 appareils', ar: '/ جهازين' },
-        badge: { en: 'Family 2 Screens', fr: 'Famille 2 Écrans', ar: 'عائلي لجهازين' },
-        features: {
-          en: ['Simultaneous Access on 2 Devices', '+60,000 Live Channels & Full VOD', '4K UHD on Smart TV & Mobile/Box', 'Full Setup & Support (@bestreamdigital.support)'],
-          fr: ['Accès Simultané sur 2 Appareils', '+60 000 Chaînes & VOD Complète', '4K UHD sur TV & Mobile/Box', 'Assistance Complète (@bestreamdigital.support)'],
-          ar: ['تشغيل على جهازين في نفس الوقت', '+60,000 قناة ومكتبة VOD كاملة', 'جودة 4K UHD على التلفاز والأجهزة', 'مساعدة كاملة في التفعيل والدعم']
-        },
-        featured: false
-      }
-    ];
-
-    const NY_LABELS = {
-      en: { title: 'Countdown to New Year 2027', days: 'Days', hrs: 'Hrs', min: 'Min', sec: 'Sec', done: 'Happy New Year 2027!' },
-      fr: { title: 'Compte à rebours Nouvel An 2027', days: 'Jours', hrs: 'Hrs', min: 'Min', sec: 'Sec', done: 'Bonne Année 2027 !' },
-      ar: { title: 'العد التنازلي للسنة الميلادية 2027', days: 'يوم', hrs: 'ساعة', min: 'دقيقة', sec: 'ثانية', done: 'سنة ميلادية سعيدة 2027!' }
+    const state = {
+      lang: 'en',
+      currency: 'USD',
+      planFilter: 'all',
+      bouquetCat: 'all',
+      bouquetQuery: '',
+      selectedDeviceId: 'smart_tv',
+      selectedPlanId: 'plan_12m_pro',
+      selectedAddons: new Set(),
+      latestOrderText: ''
     };
 
-    const UI_TEXT = {
+    const currencies = ['USD', 'EUR'];
+
+    const i18n = {
       en: {
-        dir: 'ltr',
-        lang: 'en',
-        navApps: 'Supported Apps',
-        navCap: 'Capabilities',
-        navBouquets: 'Channels & VOD',
-        navPricing: 'Plans ($)',
-        navCta: 'Subscribe or 24h Trial',
-        heroStatus: 'Official BE STREAM Digital Platform · +60,000 Live Channels · +100,000 Movies · +50,000 Series',
-        heroKicker: 'BE STREAM Digital · 4K Digital Television & VOD · Worldwide',
-        heroHeadline: 'Uninterrupted 4K live television, global entertainment, and cinema on every screen',
-        heroDesc: 'BE STREAM Digital delivers instant access to over 60,000 live global channels, over 100,000 on-demand movies, and over 50,000 complete series across all seasons.',
-        heroPrimaryCta: 'Start Your Pass or Request 24h Trial',
-        heroSecondaryCta: 'Direct Sales on WhatsApp',
-        screenTitle: 'Ultimate Digital Streaming — 99.95% Uptime',
-        screenCta: 'Request 24h Trial / Order Now',
-        appsKicker: 'Certified Player Ecosystem',
-        appsTitle: 'Supported Apps — Officially Powered by BE STREAM Digital',
-        appsSubtitle: 'Seamless compatibility and instant remote MAC/Xtream activation across all smart TVs and devices.',
-        capKicker: 'Streaming Architecture & Quality',
-        capTitle: 'Why viewers choose BE STREAM Digital as their primary television platform',
-        capSubtitle: 'Engineered to eliminate buffering and latency with ultra-clean 4K HDR video and audio routing.',
-        bouquetsKicker: 'Channel & VOD Directory',
-        bouquetsTitle: 'Explore Bouquets Available on BE STREAM Digital',
-        bouquetsSubtitle: 'Select a category to preview our +60,000 live channels, +100,000 movies, and +50,000 series.',
-        tabs: { all: 'All Bouquets', live: 'Live TV (+60K)', movies: 'Movies (+100K)', series: 'Series (+50K)' },
-        pricingKicker: 'Official Plans in USD ($)',
-        pricingTitle: 'Choose your official BE STREAM Digital pass in USD ($)',
-        pricingSubtitle: 'Full access to all live channels (+60,000), movies (+100,000), series (+50,000), and 24/7 support.',
-        selectPlanBtn: 'Select Plan',
-        orderKicker: 'Instant Activation & Official Permanent Channels',
-        orderTitle: 'Get your BE STREAM Digital pass or connect with Sales & Support',
-        orderDesc: 'Submit your request via the instant form or connect through our official WhatsApp channels.',
-        salesCardTitle: 'Sales & Subscriptions Department',
-        salesCardSub: 'For new subscriptions and instant 24h trial requests',
-        supportCardTitle: 'Technical Support & App Activation',
-        supportCardSub: 'For app setup (King 4k Player / IBO One / BoB Player) and technical assistance',
-        emailCardTitle: 'Official Website & Direct Line',
-        emailCardSub: '24/7 official portal & client inquiries',
-        formHeading: 'Fast Activation Form via Official WhatsApp (@bestreamdigital.sales)',
-        formSubheading: 'Choose your pass and preferred player to automatically format your activation message.',
-        planTrialLabel: '24h Free Trial',
-        plan3mLabel: '3 Months',
-        plan6mLabel: '6 Months',
-        plan12mLabel: '12 Months',
-        planFamilyLabel: 'Family 2 Devices',
-        labelName: 'Full Name',
-        placeholderName: 'Enter your name',
-        labelDevice: 'Device Type (Smart TV / Box / Mobile)',
-        placeholderDevice: 'Samsung TV / LG / Android TV / iPhone...',
-        labelApp: 'Preferred Official App',
-        submitBtn: 'Confirm Request via Official WhatsApp (@bestreamdigital.sales) ↗',
-        footerDesc: 'Official BE STREAM Digital platform (+60,000 live channels, +100,000 movies, +50,000 series) supporting Arabic, French, and English.',
-        footerRights: 'All rights reserved © 2026 BE STREAM Digital · bestreamdigital.com'
-      },
-      fr: {
-        dir: 'ltr',
-        lang: 'fr',
-        navApps: 'Apps Compatibles',
-        navCap: 'Fonctionnalités',
-        navBouquets: 'Chaînes & VOD',
-        navPricing: 'Offres ($)',
-        navCta: 'S’abonner ou Essai 24h',
-        heroStatus: 'Plateforme Officielle BE STREAM Digital · +60 000 Chaînes · +100 000 Films · +50 000 Séries',
-        heroKicker: 'BE STREAM Digital · Télévision Numérique 4K & VOD · Monde',
-        heroHeadline: 'Télévision 4K en direct, divertissement mondial et cinéma sans interruption sur chaque écran',
-        heroDesc: 'BE STREAM Digital offre un accès immédiat à plus de 60 000 chaînes en direct, plus de 100 000 films à la demande et plus de 50 000 séries complètes.',
-        heroPrimaryCta: 'Choisir une Offre ou Demander un Essai 24h',
-        heroSecondaryCta: 'Ventes Directes sur WhatsApp',
-        screenTitle: 'Streaming Numérique 4K — Disponibilité 99,95%',
-        screenCta: 'Essai 24h / Commander Maintenant',
-        appsKicker: 'Écosystème d’Applications Certifiées',
-        appsTitle: 'Applications Compatibles — Propulsées par BE STREAM Digital',
-        appsSubtitle: 'Compatibilité fluide et activation à distance instantanée sur Smart TV, boîtiers et mobiles.',
-        capKicker: 'Architecture & Qualité de Diffusion',
-        capTitle: 'Pourquoi les utilisateurs choisissent BE STREAM Digital au quotidien',
-        capSubtitle: 'Conçu pour limiter les coupures avec un flux 4K HDR fluide et réactif.',
-        bouquetsKicker: 'Répertoire Chaînes & VOD',
-        bouquetsTitle: 'Découvrir les Bouquets BE STREAM Digital',
-        bouquetsSubtitle: 'Sélectionnez une catégorie pour apercevoir nos chaînes, films et séries.',
-        tabs: { all: 'Tous les Bouquets', live: 'Direct (+60K)', movies: 'Films (+100K)', series: 'Séries (+50K)' },
-        pricingKicker: 'Offres Officielles en Dollar ($)',
-        pricingTitle: 'Choisissez votre abonnement BE STREAM Digital en Dollar ($)',
-        pricingSubtitle: 'Accès complet aux chaînes en direct (+60 000), films (+100 000), séries (+50 000) et support 24/7.',
-        selectPlanBtn: 'Choisir cette Offre',
-        orderKicker: 'Activation Rapide & Canaux Officiels',
-        orderTitle: 'Obtenez votre pass BE STREAM Digital ou contactez Ventes & Support',
-        orderDesc: 'Envoyez votre demande via le formulaire rapide ou via nos canaux WhatsApp officiels.',
-        salesCardTitle: 'Service Ventes & Abonnements',
-        salesCardSub: 'Pour les nouveaux abonnements et demandes d’essai 24h',
-        supportCardTitle: 'Support Technique & Activation Apps',
-        supportCardSub: 'Pour King 4k Player, IBO One, BoB Player et l’assistance technique',
-        emailCardTitle: 'Site Officiel & Contact Direct',
-        emailCardSub: 'Portail officiel et assistance client 24/7',
-        formHeading: 'Formulaire d’Activation Rapide via WhatsApp (@bestreamdigital.sales)',
-        formSubheading: 'Choisissez votre offre et votre lecteur pour préparer votre message d’activation.',
-        planTrialLabel: 'Essai Gratuit 24h',
-        plan3mLabel: '3 Mois',
-        plan6mLabel: '6 Mois',
-        plan12mLabel: '12 Mois',
-        planFamilyLabel: 'Famille 2 Appareils',
-        labelName: 'Nom Complet',
-        placeholderName: 'Entrez votre nom',
-        labelDevice: 'Type d’Appareil (Smart TV / Box / Mobile)',
-        placeholderDevice: 'Samsung TV / LG / Android TV / iPhone...',
-        labelApp: 'Application Préférée',
-        submitBtn: 'Confirmer via WhatsApp Officiel (@bestreamdigital.sales) ↗',
-        footerDesc: 'Plateforme officielle BE STREAM Digital (+60 000 chaînes en direct, +100 000 films, +50 000 séries) en arabe, français et anglais.',
-        footerRights: 'Tous droits réservés © 2026 BE STREAM Digital · bestreamdigital.com'
+        navPlans: 'Plans', navBouquets: 'Platforms & VOD', navCompare: 'Comparison', navGuides: 'Devices', navOrder: 'Order Now', navFaq: 'FAQ',
+        serverOnline: 'Live & Active • Servers Online 99.9%',
+        heroTitle: '<span>BE STREAM digital</span><br/>4K Live TV, Sports & Cinema Pass',
+        heroSub: 'Over 18,000 live channels and 65,000+ movies & series in 4K with fast activation across Smart TVs, phones, and streaming boxes.',
+        trustInstant: '✓ Fast Activation', trustDevices: '✓ Multi-Device Ready', trustSupport: '✓ Guided Onboarding',
+        heroCtaPrimary: 'Get Started Now', heroCtaSecondary: 'View Plans',
+        trialMsg: 'Hello BE STREAM digital, I would like to request a 24H Trial.',
+        metricChannels: 'Live Global & Arabic Channels', metricVod: '4K Movies & Series VOD', metricStability: 'Smooth High-Bitrate Stream', metricSpeed: 'Fast Setup & Delivery',
+        whyTitle: 'Why BE STREAM digital', whySub: 'Built for smooth playback, organized categories, and hassle-free setup',
+        plansTitle: 'Subscription Plans', plansSub: 'Clear pricing in USD and EUR with regular content updates',
+        filterAll: 'All', filterPro: '4K Pro', filterEssential: 'Essential', filterFamily: 'Family (2 Devices)',
+        bouquetsTitle: 'Platforms, Channels & VOD Bouquets', bouquetsSub: 'Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+, Sports & 4K Cinema',
+        catPlatforms: 'Streaming Platforms', catSports: 'Sports', catCinema: 'Cinema 4K', catArabic: 'Moroccan & Arabic', catKids: 'Kids & Docs',
+        compareTitle: 'Plan Comparison', compareSub: 'Compare quality, simultaneous devices, and pricing at a glance',
+        guidesTitle: 'Supported Devices & Setup Guide', guidesSub: 'Works smoothly on Smart TV, Android, Apple & Fire TV Stick',
+        orderTitle: 'Order Your Subscription', orderSub: 'Select your plan, optional add-ons, and device to prepare your order ticket',
+        lblPlan: '1. Select Package', lblAddons: '2. Optional Add-ons', lblDevice: '3. Primary Device', lblPayment: '4. Payment Method',
+        lblName: 'Full Name', lblContact: 'WhatsApp Number or Email', lblNotes: 'Notes or App MAC Address (Optional)',
+        lblTotal: 'Total Due:', btnSubmitOrder: 'Generate Order Ticket',
+        btnEmail: 'Send via Email', btnWhatsapp: 'Send on WhatsApp', btnCopy: 'Copy Ticket',
+        payTitle: 'Accepted Payment Methods', paySub: 'Fast activation after confirmation with technical setup guidance.',
+        supportTitle: 'Direct Support & Sales', faqTitle: 'Frequently Asked Questions', faqSub: 'Clear answers on activation, internet speed, and devices',
+        footerTag: 'Digital Streaming & IPTV Subscriptions Platform',
+        copyrightText: '© 2026 BE STREAM digital. All rights reserved.',
+        orderBtn: 'Select Plan', recApps: 'Recommended Players:',
+        searchPh: 'Search Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+...',
+        namePh: 'e.g. Youssef Alami', contactPh: '+212 6XX XXX XXX / email@example.com', notesPh: 'IBO Player / King 4k Player / MAC...',
+        copied: 'Order summary copied!'
       },
       ar: {
-        dir: 'rtl',
-        lang: 'ar',
-        navApps: 'التطبيقات المدعومة',
-        navCap: 'المميزات',
-        navBouquets: 'القنوات والمكتبة',
-        navPricing: 'الباقات ($)',
-        navCta: 'اشترك أو اطلب تجربة 24 ساعة',
-        heroStatus: 'منصة BE STREAM Digital الرسمية · +60,000 قناة مباشرة · +100,000 فيلم · +50,000 مسلسل',
-        heroKicker: 'BE STREAM Digital · تلفزيون رقمي 4K ومكتبة VOD · حول العالم',
-        heroHeadline: 'مشاهدة 4K مباشرة ومستقرة ومكتبة سينما وترفيه متكاملة على كل شاشة',
-        heroDesc: 'توفر BE STREAM Digital وصولاً سريعاً إلى أكثر من 60,000 قناة بث مباشر وأكثر من 100,000 فيلم وأكثر من 50,000 مسلسل بمواسمها الكاملة.',
-        heroPrimaryCta: 'ابدأ اشتراكك أو اطلب تجربة 24 ساعة',
-        heroSecondaryCta: 'المبيعات المباشرة عبر واتساب',
-        screenTitle: 'بث رقمي فائق الجودة — استقرار خوادم 99.95%',
-        screenCta: 'طلب تجربة 24 ساعة / اطلب الآن',
-        appsKicker: 'منظومة المشغلات المعتمدة',
-        appsTitle: 'التطبيقات المدعومة رسمياً عبر BE STREAM Digital',
-        appsSubtitle: 'توافق واسع وتفعيل سريع عبر MAC / Xtream لمختلف الشاشات وأجهزة البث.',
-        capKicker: 'بنية البث وجودة العرض',
-        capTitle: 'لماذا يعتمد المشاهدون على BE STREAM Digital كخيار أساسي؟',
-        capSubtitle: 'هندسة بث مصممة لتقليل التقطيع وتقديم صورة 4K HDR واضحة وسلسة.',
-        bouquetsKicker: 'دليل القنوات والمكتبة',
-        bouquetsTitle: 'استكشف الباقات المتاحة على BE STREAM Digital',
-        bouquetsSubtitle: 'اختر القسم لاستعراض القنوات المباشرة والأفلام والمسلسلات.',
-        tabs: { all: 'جميع الباقات', live: 'مباشر (+60K)', movies: 'أفلام (+100K)', series: 'مسلسلات (+50K)' },
-        pricingKicker: 'الباقات الرسمية بالدولار ($)',
-        pricingTitle: 'اختر باقة BE STREAM Digital المناسبة لك بالدولار ($)',
-        pricingSubtitle: 'وصول كامل إلى +60,000 قناة مباشرة و+100,000 فيلم و+50,000 مسلسل مع دعم فني متواصل.',
-        selectPlanBtn: 'اختيار الباقة',
-        orderKicker: 'تفعيل سريع وقنوات تواصل رسمية',
-        orderTitle: 'اطلب باقتك أو تواصل مع المبيعات والدعم الفني',
-        orderDesc: 'أرسل طلبك عبر النموذج السريع أو تواصل مباشرة عبر قنوات واتساب الرسمية.',
-        salesCardTitle: 'قسم المبيعات والاشتراكات',
-        salesCardSub: 'للاشتراكات الجديدة وطلبات التجربة لمدة 24 ساعة',
-        supportCardTitle: 'الدعم الفني وتفعيل التطبيقات',
-        supportCardSub: 'لتفعيل King 4k Player و IBO One و BoB Player والمساعدة التقنية',
-        emailCardTitle: 'الموقع الرسمي والتواصل المباشر',
-        emailCardSub: 'البوابة الرسمية واستفسارات العملاء على مدار الساعة',
-        formHeading: 'نموذج التفعيل السريع عبر واتساب الرسمي (@bestreamdigital.sales)',
-        formSubheading: 'اختر الباقة والتطبيق المفضل لتجهيز رسالة التفعيل تلقائياً.',
-        planTrialLabel: 'تجربة 24 ساعة',
-        plan3mLabel: '3 أشهر',
-        plan6mLabel: '6 أشهر',
-        plan12mLabel: '12 شهراً',
-        planFamilyLabel: 'عرض عائلي جهازين',
-        labelName: 'الاسم الكامل',
-        placeholderName: 'أدخل اسمك',
-        labelDevice: 'نوع الجهاز (سمارت TV / بوكس / جوال)',
-        placeholderDevice: 'Samsung TV / LG / Android TV / iPhone...',
-        labelApp: 'التطبيق المفضل',
-        submitBtn: 'تأكيد الطلب عبر واتساب الرسمي (@bestreamdigital.sales) ↗',
-        footerDesc: 'منصة BE STREAM Digital الرسمية (+60,000 قناة مباشرة، +100,000 فيلم، +50,000 مسلسل) بالعربية والفرنسية والإنجليزية.',
-        footerRights: 'جميع الحقوق محفوظة © 2026 BE STREAM Digital · bestreamdigital.com'
+        navPlans: 'الباقات', navBouquets: 'المنصات والمكتبة', navCompare: 'المقارنة', navGuides: 'الأجهزة', navOrder: 'اطلب الآن', navFaq: 'الأسئلة الشائعة',
+        serverOnline: 'الموقع شغال ونشط • السيرفرات متصلة 99.9%',
+        heroTitle: 'اشتراك <span>BE STREAM digital</span><br/>عالم الترفيه والرياضة والمنصات في شاشة واحدة',
+        heroSub: 'أكثر من 18,000 قناة مباشرة و65,000 فيلم ومسلسل بجودة 4K وتفعيل سريع على التلفاز الذكي والهاتف وجميع الأجهزة.',
+        trustInstant: '✓ تفعيل سريع', trustDevices: '✓ دعم الأجهزة المتعددة', trustSupport: '✓ مرافقة تقنية مستمرة',
+        heroCtaPrimary: 'اشترك الآن', heroCtaSecondary: 'استعراض الباقات',
+        trialMsg: 'مرحباً BE STREAM digital، أود طلب تجربة مجانية لمدة 24 ساعة (24H Trial).',
+        metricChannels: 'قناة مباشرة عالمية وعربية', metricVod: 'فيلم ومسلسل VOD 4K', metricStability: 'ثبات وجودة بث عالية', metricSpeed: 'تسليم وتفعيل سريع',
+        whyTitle: 'لماذا BE STREAM digital', whySub: 'تصميم منظم لتجربة مشاهدة سلسة وإعداد واضح بدون تعقيد',
+        plansTitle: 'باقات الاشتراك', plansSub: 'أسعار واضحة بالدولار واليورو مع تحديثات مستمرة',
+        filterAll: 'الكل', filterPro: 'سيرفر 4K Pro', filterEssential: 'اقتصادية', filterFamily: 'العائلية (جهازين)',
+        bouquetsTitle: 'المنصات والقنوات والمكتبة', bouquetsSub: 'Prime Video وShahid VIP وSTARZPLAY وPeacock وDisney+ مع الرياضة والسينما',
+        catPlatforms: 'المنصات الرقمية', catSports: 'الرياضة', catCinema: 'السينما 4K', catArabic: 'المغربية والعربية', catKids: 'الأطفال والوثائقيات',
+        compareTitle: 'مقارنة الباقات', compareSub: 'قارن بين الجودة وعدد الأجهزة والأسعار بوضوح',
+        guidesTitle: 'أجهزة التشغيل ودليل التثبيت', guidesSub: 'يعمل بسلاسة على Smart TV و Android و Apple و Fire TV Stick',
+        orderTitle: 'اطلب اشتراكك الآن', orderSub: 'اختر الباقة والإضافات والجهاز لتجهيز تذكرة طلبك فوراً',
+        lblPlan: '1. الباقة المطلوبة', lblAddons: '2. إضافات رقمية اختيارية', lblDevice: '3. نوع الجهاز', lblPayment: '4. وسيلة الدفع',
+        lblName: 'الاسم الكامل', lblContact: 'رقم الواتساب أو البريد الإلكتروني', lblNotes: 'ملاحظات أو رمز MAC (اختياري)',
+        lblTotal: 'الإجمالي المستحق:', btnSubmitOrder: 'تأكيد وإنشاء تذكرة الطلب',
+        btnEmail: 'إرسال عبر البريد', btnWhatsapp: 'إرسال عبر واتساب', btnCopy: 'نسخ الطلب',
+        payTitle: 'Accepted Payment Methods', paySub: 'Fast activation after confirmation with technical setup guidance.',
+        supportTitle: 'Direct Support & Sales', faqTitle: 'الأسئلة الشائعة', faqSub: 'إجابات واضحة حول التفعيل والسرعة والأجهزة',
+        footerTag: 'Digital Streaming & IPTV Subscriptions Platform',
+        copyrightText: '© 2026 BE STREAM digital. All rights reserved.',
+        orderBtn: 'اختيار الباقة', recApps: 'Recommended Players:',
+        searchPh: 'ابحث عن Prime Video، Shahid VIP، STARZPLAY، Peacock، Disney+...',
+        namePh: 'مثال: يوسف العلمي', contactPh: '+212 6XX XXX XXX / email@example.com', notesPh: 'IBO Player / King 4k Player / MAC...',
+        copied: 'تم نسخ تفاصيل الطلب بنجاح!'
+      },
+      fr: {
+        navPlans: 'Offres', navBouquets: 'Plateformes & VOD', navCompare: 'Comparatif', navGuides: 'Appareils', navOrder: 'Commander', navFaq: 'FAQ',
+        serverOnline: 'En ligne et actif • Serveurs 99.9%',
+        heroTitle: '<span>BE STREAM digital</span><br/>TV 4K, Sports & Cinéma à la Demande',
+        heroSub: 'Plus de 18 000 chaînes en direct et 65 000+ films et séries en 4K avec activation rapide sur Smart TV, mobile et boîtiers.',
+        trustInstant: '✓ Activation Rapide', trustDevices: '✓ Multi-Appareils', trustSupport: '✓ Assistance Dédiée',
+        heroCtaPrimary: 'Commander Maintenant', heroCtaSecondary: 'Voir les Offres',
+        trialMsg: 'Bonjour BE STREAM digital, je souhaite demander un essai gratuit de 24h (24H Trial).',
+        metricChannels: 'Chaînes Directes Monde & Arabe', metricVod: 'Films & Séries VOD 4K', metricStability: 'Flux Fluide Haute Qualité', metricSpeed: 'Activation Rapide 5 - 15 min',
+        whyTitle: 'Pourquoi BE STREAM digital', whySub: 'Conçu pour une lecture fluide, des catégories claires et une installation simple',
+        plansTitle: 'Formules d’Abonnement', plansSub: 'Tarifs clairs en USD et EUR avec mises à jour régulières',
+        filterAll: 'Tout', filterPro: '4K Pro', filterEssential: 'Essentiel', filterFamily: 'Famille (2 Appareils)',
+        bouquetsTitle: 'Plateformes, Chaînes & Bouquets VOD', bouquetsSub: 'Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+, Sports & Cinéma 4K',
+        catPlatforms: 'Plateformes Streaming', catSports: 'Sports', catCinema: 'Cinéma 4K', catArabic: 'Arabe & International', catKids: 'Jeunesse & Docs',
+        compareTitle: 'Comparatif des Offres', compareSub: 'Comparez la qualité, les écrans simultanés et les tarifs en un coup d’œil',
+        guidesTitle: 'Appareils Compatibles & Guide', guidesSub: 'Compatible Smart TV, Android, Apple & Fire TV Stick',
+        orderTitle: 'Commander Votre Abonnement', orderSub: 'Choisissez votre formule, vos options et votre appareil pour générer votre ticket',
+        lblPlan: '1. Choisir une Offre', lblAddons: '2. Options Supplémentaires', lblDevice: '3. Appareil Principal', lblPayment: '4. Moyen de Paiement',
+        lblName: 'Nom Complet', lblContact: 'Numéro WhatsApp ou Email', lblNotes: 'Notes ou Adresse MAC (Optionnel)',
+        lblTotal: 'Total à Payer :', btnSubmitOrder: 'Générer le Ticket de Commande',
+        btnEmail: 'Envoyer par Email', btnWhatsapp: 'Envoyer sur WhatsApp', btnCopy: 'Copier le Ticket',
+        payTitle: 'Accepted Payment Methods', paySub: 'Fast activation after confirmation with technical setup guidance.',
+        supportTitle: 'Direct Support & Sales', faqTitle: 'Questions Fréquentes', faqSub: 'Réponses claires sur l’activation, le débit internet et les appareils',
+        footerTag: 'Digital Streaming & IPTV Subscriptions Platform',
+        copyrightText: '© 2026 BE STREAM digital. All rights reserved.',
+        orderBtn: 'Choisir l’Offre', recApps: 'Recommended Players:',
+        searchPh: 'Rechercher Prime Video, Shahid VIP, STARZPLAY, Peacock, Disney+...',
+        namePh: 'Ex. Youssef Alami', contactPh: '+212 6XX XXX XXX / email@example.com', notesPh: 'IBO Player / King 4k Player / MAC...',
+        copied: 'Résumé de commande copié !'
+      },
+      zh: {
+        navPlans: '套餐方案', navBouquets: '流媒体与点播', navCompare: '套餐对比', navGuides: '支持设备', navOrder: '立即订购', navFaq: '常见问题',
+        serverOnline: '正常运行 • 服务器在线率 99.9%',
+        heroTitle: '<span>BE STREAM digital</span><br/>4K 直播、体育赛事与影院通行证',
+        heroSub: '超过 18,000 个直播频道与 65,000+ 部 4K 电影剧集，支持智能电视、手机及电视盒子快速激活。',
+        trustInstant: '✓ 快速激活', trustDevices: '✓ 多设备支持', trustSupport: '✓ 专属安装指导',
+        heroCtaPrimary: '立即订购', heroCtaSecondary: '查看套餐',
+        trialMsg: '您好 BE STREAM digital，我想申请 24 小时免费试用（24H Trial）。',
+        metricChannels: '全球与阿拉伯直播频道', metricVod: '4K 电影与剧集点播', metricStability: '高码率流畅播放', metricSpeed: '5 - 15 分钟快速交付',
+        whyTitle: '为什么选择 BE STREAM digital', whySub: '专注流畅播放体验、清晰分类管理与便捷配置',
+        plansTitle: '订阅套餐', plansSub: '提供美元与欧元清晰定价，内容持续更新',
+        filterAll: '全部', filterPro: '4K 专业版', filterEssential: '基础版', filterFamily: '家庭版（双设备）',
+        bouquetsTitle: '流媒体平台、频道与点播合集', bouquetsSub: 'Prime Video、Shahid VIP、STARZPLAY、Peacock、Disney+、体育与 4K 影院',
+        catPlatforms: '流媒体平台', catSports: '体育频道', catCinema: '4K 影院', catArabic: '阿拉伯与国际频道', catKids: '少儿与纪录片',
+        compareTitle: '套餐参数对比', compareSub: '一目了然对比画质、同时在线设备数与价格',
+        guidesTitle: '支持设备与安装指南', guidesSub: '适用于 Smart TV、Android、Apple 与 Fire TV Stick',
+        orderTitle: '提交订阅订单', orderSub: '选择套餐、可选附加项与设备，快速生成订单凭证',
+        lblPlan: '1. 选择套餐', lblAddons: '2. 可选附加服务', lblDevice: '3. 主要播放设备', lblPayment: '4. 支付方式',
+        lblName: '您的姓名', lblContact: 'WhatsApp 号码或邮箱', lblNotes: '备注或播放器 MAC 地址（选填）',
+        lblTotal: '应付总额：', btnSubmitOrder: '生成订单凭证',
+        btnEmail: '通过邮件发送', btnWhatsapp: '通过 WhatsApp 发送', btnCopy: '复制订单信息',
+        payTitle: 'Accepted Payment Methods', paySub: 'Fast activation after confirmation with technical setup guidance.',
+        supportTitle: 'Direct Support & Sales', faqTitle: '常见问题解答', faqSub: '关于激活速度、网络带宽与设备兼容性的说明',
+        footerTag: 'Digital Streaming & IPTV Subscriptions Platform',
+        copyrightText: '© 2026 BE STREAM digital. All rights reserved.',
+        orderBtn: '选择此套餐', recApps: 'Recommended Players:',
+        searchPh: '搜索 Prime Video、Shahid VIP、STARZPLAY、Peacock、Disney+...',
+        namePh: '例如：Youssef Alami', contactPh: '+212 6XX XXX XXX / email@example.com', notesPh: 'IBO Player / King 4k Player / MAC...',
+        copied: '订单信息已复制！'
       }
     };
 
-    function initScrollReveal() {
-      const targets = document.querySelectorAll(
-        '#apps-grid > div, #cap-grid > div, #bouquets-grid > div, #pricing-grid > div'
-      );
-      targets.forEach((el, idx) => {
-        el.classList.add('reveal-item', 'card-lift');
-        el.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
+    const highlights = [
+      {
+        badge: { en: 'Platforms', ar: 'المنصات', fr: 'Plateformes', zh: '流媒体平台' },
+        title: { en: 'Prime Video, Shahid VIP & More', ar: 'Prime Video وShahid VIP وغيرها', fr: 'Prime Video, Shahid VIP & Plus', zh: 'Prime Video、Shahid VIP 等聚合内容' },
+        desc: {
+          en: 'Access content hubs inspired by Prime Video, Shahid VIP, STARZPLAY, Peacock, and Disney+.',
+          ar: 'مكتبة وعناوين متنوعة تشمل Prime Video وShahid VIP وSTARZPLAY وPeacock وDisney+.',
+          fr: 'Accédez à des sélections inspirées de Prime Video, Shahid VIP, STARZPLAY, Peacock et Disney+.',
+          zh: '畅享涵盖 Prime Video、Shahid VIP、STARZPLAY、Peacock 与 Disney+ 风格的丰富片库。'
+        }
+      },
+      {
+        badge: { en: 'Quality', ar: 'الجودة', fr: 'Qualité', zh: '高清画质' },
+        title: { en: '4K / FHD & HEVC Streams', ar: 'بث بدقة 4K / FHD وHEVC', fr: 'Flux 4K / FHD & HEVC', zh: '4K / FHD 与 HEVC 高效编码' },
+        desc: {
+          en: 'Crisp live channels and high-definition VOD categories optimized for smooth playback.',
+          ar: 'قنوات مباشرة ومكتبة فيديو بدقة واضحة مصممة لتشغيل سلس ومستقر.',
+          fr: 'Chaînes en direct nettes et catégories VOD haute définition optimisées pour une lecture fluide.',
+          zh: '直播频道与高清点播分类经过优化，兼顾清晰画质与稳定加载。'
+        }
+      },
+      {
+        badge: { en: 'Compatibility', ar: 'التوافق', fr: 'Compatibilité', zh: '多端兼容' },
+        title: { en: 'All Major Screens', ar: 'توافق مع مختلف الشاشات', fr: 'Tous les Écrans Principaux', zh: '适配主流电视与移动设备' },
+        desc: {
+          en: 'Ready for Smart TVs, Android TV, Fire TV Stick, smartphones, tablets, and Apple TV.',
+          ar: 'يعمل على التلفاز الذكي وأجهزة Android وFire Stick والهاتف وApple TV.',
+          fr: 'Compatible Smart TV, Android TV, Fire TV Stick, smartphones, tablettes et Apple TV.',
+          zh: '支持智能电视、Android TV、Fire TV Stick、手机、平板及 Apple TV。'
+        }
+      },
+      {
+        badge: { en: 'Onboarding', ar: 'الإعداد', fr: 'Installation', zh: '使用引导' },
+        title: { en: 'Clear Setup & Support', ar: 'إعداد واضح ودعم مباشر', fr: 'Guide Clair & Support Direct', zh: '清晰配置步骤与即时沟通' },
+        desc: {
+          en: 'Step-by-step device instructions and direct order ticket generation via WhatsApp or email.',
+          ar: 'خطوات تثبيت واضحة لكل جهاز مع تجهيز تذكرة طلب جاهزة للإرسال.',
+          fr: 'Instructions étape par étape par appareil et génération directe de ticket via WhatsApp ou email.',
+          zh: '提供分设备配置指引，并支持一键生成订单凭证通过 WhatsApp 或邮件发送。'
+        }
+      }
+    ];
+
+    const plans = [
+      {
+        id: 'plan_12m_pro', tier: 'pro', featured: true,
+        badge: { en: 'Most Popular', ar: 'الأكثر طلباً', fr: 'Plus Populaire', zh: '最受欢迎' }, quality: '4K / FHD / HEVC',
+        name: { en: '12 Months 4K Pro Pass', ar: 'باقة 12 شهراً 4K Pro', fr: 'Pass 12 Mois 4K Pro', zh: '12 个月 4K Pro 通行证' },
+        sub: {
+          en: 'Full 12-month access with 4K sports, VOD & top streaming hubs',
+          ar: 'اشتراك لمدة 12 شهراً مع قنوات 4K ومكتبة VOD والمنصات',
+          fr: 'Accès 12 mois avec sports 4K, VOD et plateformes incluses',
+          zh: '畅享 12 个月 4K 体育、影视点播与流媒体合集'
+        },
+        dur: { en: '12 Months', ar: '12 شهراً', fr: '12 Mois', zh: '12 个月' },
+        price: { USD: 49, EUR: 45 }, oldUsd: 69,
+        features: {
+          en: ['18,000+ Live TV & 65,000+ VOD', 'Prime Video, Shahid VIP, STARZPLAY, Peacock & Disney+', '4K / 60fps sports & cinema streams', 'Fast activation after order'],
+          ar: ['+18,000 قناة مباشرة و+65,000 فيلم ومسلسل', 'Prime Video وShahid VIP وSTARZPLAY وPeacock وDisney+', 'بث رياضي وسينمائي بدقة 4K / 60fps', 'تفعيل سريع بعد تأكيد الطلب'],
+          fr: ['18 000+ chaînes direct & 65 000+ VOD', 'Prime Video, Shahid VIP, STARZPLAY, Peacock & Disney+', 'Sports et cinéma en 4K / 60fps', 'Activation rapide après commande'],
+          zh: ['18,000+ 直播频道与 65,000+ 点播片库', '涵盖 Prime Video、Shahid VIP、STARZPLAY、Peacock 与 Disney+', '4K / 60fps 体育与影院流媒体', '下单后快速激活']
+        }
+      },
+      {
+        id: 'plan_6m_pro', tier: 'pro', featured: false,
+        badge: { en: '6 Months', ar: '6 أشهر', fr: '6 Mois', zh: '6 个月' }, quality: '4K / FHD',
+        name: { en: '6 Months Gold Stream', ar: 'باقة 6 أشهر الذهبية', fr: 'Offre 6 Mois Gold', zh: '6 个月黄金套餐' },
+        sub: {
+          en: 'Balanced 6-month plan for sports seasons, movies & platforms',
+          ar: 'مدة متوازنة لمدة 6 أشهر للرياضة والأفلام والمنصات',
+          fr: 'Formule équilibrée de 6 mois pour sports, films et plateformes',
+          zh: '适合半年度观影与赛事观看的均衡套餐'
+        },
+        dur: { en: '6 Months', ar: '6 أشهر', fr: '6 Mois', zh: '6 个月' },
+        price: { USD: 29, EUR: 27 }, oldUsd: 39,
+        features: {
+          en: ['Arabic, Moroccan & global channels', 'Daily updated VOD & series library', 'Smart TV & mobile ready'],
+          ar: ['قنوات مغربية وعربية وعالمية', 'مكتبة VOD ومسلسلات محدثة يومياً', 'يعمل على التلفاز والهاتف'],
+          fr: ['Chaînes arabes, françaises et internationales', 'Bibliothèque VOD mise à jour quotidiennement', 'Compatible Smart TV et mobile'],
+          zh: ['阿拉伯、法国与国际频道', '影视与剧集点播库每日更新', '支持智能电视与手机端']
+        }
+      },
+      {
+        id: 'plan_3m_std', tier: 'essential', featured: false,
+        badge: { en: '3 Months', ar: '3 أشهر', fr: '3 Mois', zh: '3 个月' }, quality: 'FHD / HD',
+        name: { en: '3 Months Flex Pass', ar: 'باقة 3 أشهر المرنة', fr: 'Pass Flex 3 Mois', zh: '3 个月灵活套餐' },
+        sub: {
+          en: 'Flexible 3-month option for travel or short term',
+          ar: 'خيار مرن لمدة 3 أشهر للسفر أو الفترات القصيرة',
+          fr: 'Option flexible de 3 mois pour voyages ou courte durée',
+          zh: '适合短期使用或差旅期间的灵活选择'
+        },
+        dur: { en: '3 Months', ar: '3 أشهر', fr: '3 Mois', zh: '3 个月' },
+        price: { USD: 19, EUR: 18 }, oldUsd: 25,
+        features: {
+          en: ['Sports & entertainment bouquets', 'Curated movies & series', 'Email & WhatsApp assistance'],
+          ar: ['باقات رياضية وترفيهية متنوعة', 'أفلام ومسلسلات مختارة', 'مساعدة عبر البريد وواتساب'],
+          fr: ['Bouquets sport et divertissement', 'Sélection de films et séries', 'Assistance par email et WhatsApp'],
+          zh: ['体育与娱乐频道合集', '精选电影与剧集内容', '提供邮件与 WhatsApp 协助']
+        }
+      },
+      {
+        id: 'plan_family_12m', tier: 'family', featured: false,
+        badge: { en: '2 Devices', ar: 'جهازين', fr: '2 Appareils', zh: '双设备' }, quality: '4K Multi-Screen',
+        name: { en: 'Family 12M (2 Devices)', ar: 'الباقة العائلية 12 شهراً (جهازين)', fr: 'Famille 12M (2 Appareils)', zh: '家庭 12 个月套餐（2 台设备）' },
+        sub: {
+          en: 'Simultaneous playback on two separate devices for 12 months',
+          ar: 'مشاهدة متزامنة على جهازين في نفس الوقت لمدة 12 شهراً',
+          fr: 'Lecture simultanée sur deux appareils pendant 12 mois',
+          zh: '支持两台设备同时在线观看，有效期 12 个月'
+        },
+        dur: { en: '12 Months (2 Devices)', ar: '12 شهراً (جهازين)', fr: '12 Mois (2 Appareils)', zh: '12 个月（2 台设备）' },
+        price: { USD: 89, EUR: 82 }, oldUsd: 115,
+        features: {
+          en: ['2 simultaneous connections', 'Living room + bedroom or mobile', 'Priority support assistance'],
+          ar: ['اتصالان متزامنان في نفس الوقت', 'مناسبة للصالة والغرفة أو الجوال', 'أولوية في المساعدة التقنية'],
+          fr: ['2 connexions simultanées', 'Salon + chambre ou mobile', 'Assistance prioritaire'],
+          zh: ['支持 2 路同时播放', '客厅电视与卧室或手机可同时使用', '享有优先技术协助']
+        }
+      }
+    ];
+
+    const bouquets = [
+      {
+        cat: 'platforms',
+        img: 'https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/in/blog/pc/detail/blog-march/turn-your-living-room-into-a-theater/thumbnail.jpg',
+        alt: '4K living room cinema display',
+        title: { en: 'Prime Video & STARZPLAY Hub', ar: 'Prime Video & STARZPLAY Hub', fr: 'Prime Video & STARZPLAY Hub', zh: 'Prime Video & STARZPLAY Hub' },
+        badge: '4K / HDR',
+        desc: {
+          en: 'Movies, originals, and international titles inspired by Prime Video and STARZPLAY.',
+          ar: 'Movies, originals, and international titles inspired by Prime Video and STARZPLAY.',
+          fr: 'Movies, originals, and international titles inspired by Prime Video and STARZPLAY.',
+          zh: 'Movies, originals, and international titles inspired by Prime Video and STARZPLAY.'
+        },
+        tags: ['Prime Video', 'STARZPLAY', 'Originals', '4K VOD']
+      },
+      {
+        cat: 'platforms',
+        img: 'https://primetechkit.com/wp-content/uploads/2026/09/streaming-stick-vs-smart-tv.jpg',
+        alt: 'Smart TV and streaming media setup',
+        title: { en: 'Shahid VIP, Peacock & Disney+', ar: 'Shahid VIP, Peacock & Disney+', fr: 'Shahid VIP, Peacock & Disney+', zh: 'Shahid VIP, Peacock & Disney+' },
+        badge: 'Arabic & Global',
+        desc: {
+          en: 'Arabic drama, family shows, and entertainment inspired by Shahid VIP, Peacock, and Disney+.',
+          ar: 'Arabic drama, family shows, and entertainment inspired by Shahid VIP, Peacock, and Disney+.',
+          fr: 'Arabic drama, family shows, and entertainment inspired by Shahid VIP, Peacock, and Disney+.',
+          zh: 'Arabic drama, family shows, and entertainment inspired by Shahid VIP, Peacock, and Disney+.'
+        },
+        tags: ['Shahid VIP', 'Peacock', 'Disney+', 'Series']
+      },
+      {
+        cat: 'sports',
+        img: 'https://scanlite.co.uk/wp-content/uploads/2021/07/People-watching-sports-on-giant-screen-png.jpg',
+        alt: 'Live sports broadcast on large display',
+        title: { en: 'Global Sports & Leagues', ar: 'Global Sports & Leagues', fr: 'Global Sports & Leagues', zh: 'Global Sports & Leagues' },
+        badge: '4K / FHD',
+        desc: {
+          en: 'Live football, continental tournaments, and major leagues.',
+          ar: 'Live football, continental tournaments, and major leagues.',
+          fr: 'Live football, continental tournaments, and major leagues.',
+          zh: 'Live football, continental tournaments, and major leagues.'
+        },
+        tags: ['Sports Live', 'Football', 'Tournaments', '4K Events']
+      },
+      {
+        cat: 'cinema',
+        img: 'https://awolvision.com/cdn/shop/articles/small-home-theater-ideas-dark-cinema-room.webp?v=1785393498&width=1024',
+        alt: 'Dark room home cinema series viewing',
+        title: { en: 'Cinema & 4K Movies', ar: 'Cinema & 4K Movies', fr: 'Cinema & 4K Movies', zh: 'Cinema & 4K Movies' },
+        badge: '+65,000 VOD',
+        desc: {
+          en: 'International, French, and Arabic movies and series across all genres.',
+          ar: 'International, French, and Arabic movies and series across all genres.',
+          fr: 'International, French, and Arabic movies and series across all genres.',
+          zh: 'International, French, and Arabic movies and series across all genres.'
+        },
+        tags: ['4K Movies', 'Full Seasons', 'Arabic Cinema']
+      },
+      {
+        cat: 'kids',
+        img: 'https://assets.qz.com/media/quartz-run-1429-hero-0-11063-1920x1288.jpg',
+        alt: 'Streaming stick and living room screen',
+        title: { en: 'Kids, France TNT & Documentaries', ar: 'Kids, France TNT & Documentaries', fr: 'Kids, France TNT & Documentaries', zh: 'Kids, France TNT & Documentaries' },
+        badge: 'HD / 4K',
+        desc: {
+          en: 'Family-friendly Disney+ style picks, international channels, and documentaries.',
+          ar: 'Family-friendly Disney+ style picks, international channels, and documentaries.',
+          fr: 'Family-friendly Disney+ style picks, international channels, and documentaries.',
+          zh: 'Family-friendly Disney+ style picks, international channels, and documentaries.'
+        },
+        tags: ['Disney+', 'France tnt TV', 'Kids Safe', 'Docs']
+      }
+    ];
+
+    const devices = [
+      {
+        id: 'smart_tv',
+        label: { en: 'Smart TV (Samsung / LG)', ar: 'Smart TV (Samsung / LG)', fr: 'Smart TV (Samsung / LG)', zh: 'Smart TV (Samsung / LG)' },
+        apps: 'IBO Player, King 4k Player, BoB Player, IBOX player, Gravity, ORA pro',
+        steps: [
+          'Install a supported IPTV player from your Smart TV app store.',
+          'Open the app and note your MAC Address or Device Key shown on screen.',
+          'Submit your order ticket and share your MAC / Device Key for activation.'
+        ]
+      },
+      {
+        id: 'android_fire',
+        label: { en: 'Android / Google TV / Fire Stick', ar: 'Android / Google TV / Fire Stick', fr: 'Android / Google TV / Fire Stick', zh: 'Android / Google TV / Fire Stick' },
+        apps: 'IBO, ORA, IBO One, IBOX player',
+        steps: [
+          'Install your preferred player on Android TV, TV Box, or Fire TV Stick.',
+          'Enter the Xtream Codes or playlist credentials provided after activation.',
+          'Refresh channels and VOD library to begin watching.'
+        ]
+      },
+      {
+        id: 'ios_apple',
+        label: { en: 'iPhone / iPad / Apple TV', ar: 'iPhone / iPad / Apple TV', fr: 'iPhone / iPad / Apple TV', zh: 'iPhone / iPad / Apple TV' },
+        apps: 'BoB player, Ora player, IBO player,',
+        steps: [
+          'Download a compatible player from the App Store on iOS or Apple TV.',
+          'Add your profile using the subscription credentials sent to you.',
+          'Browse live channels and VOD smoothly.'
+        ]
+      }
+    ];
+
+    const addons = [
+      {
+        id: 'addon_vod_vip',
+        name: {
+          en: 'Priority Prime / Shahid / Disney+ VOD Updates',
+          ar: 'أولوية تحديثات مكتبة Prime وShahid وDisney+',
+          fr: 'Mises à jour prioritaires Prime / Shahid / Disney+ VOD',
+          zh: '优先更新 Prime / Shahid / Disney+ 点播库'
+        },
+        price: { USD: 3, EUR: 3 }
+      },
+      {
+        id: 'addon_setup_help',
+        name: {
+          en: 'Guided App Setup Assistance',
+          ar: 'ضبط ومساعدة تثبيت التطبيق عن بُعد',
+          fr: 'Assistance guidée pour installer l’application',
+          zh: '远程播放器安装与设置指导'
+        },
+        price: { USD: 2, EUR: 2 }
+      }
+    ];
+
+    const payments = [
+      { id: 'binance_paypal', label: { en: 'Binance Pay / PayPal / Card', ar: 'Binance Pay / PayPal / Card', fr: 'Binance Pay / PayPal / Card', zh: 'Binance Pay / PayPal / Card' } },
+      { id: 'bank_transfer', label: { en: 'Bank Transfer', ar: 'Bank Transfer', fr: 'Bank Transfer', zh: 'Bank Transfer' } },
+      { id: 'cashplus_transfer', label: { en: 'CashPlus / Wafacash, Ria, Western, sendWave, Money Gram', ar: 'CashPlus / Wafacash, Ria, Western, sendWave, Money Gram', fr: 'CashPlus / Wafacash, Ria, Western, sendWave, Money Gram', zh: 'CashPlus / Wafacash, Ria, Western, sendWave, Money Gram' } }
+    ];
+
+    const faqItems = [
+      {
+        q: {
+          en: 'How fast is activation after placing an order?',
+          ar: 'كم يستغرق تفعيل الاشتراك بعد الطلب؟',
+          fr: 'Quel est le délai d’activation après commande ?',
+          zh: '下单后通常多久完成激活？'
+        },
+        a: {
+          en: 'Activation usually takes 5 to 15 minutes once payment and device details are confirmed.',
+          ar: 'عادة يتم التفعيل خلال 5 إلى 15 دقيقة بعد تأكيد الدفع وإرسال بيانات الجهاز.',
+          fr: 'L’activation prend généralement 5 à 15 minutes après confirmation du paiement et des détails de l’appareil.',
+          zh: '确认付款与设备信息后，通常在 5 到 15 分钟内完成激活。'
+        }
+      },
+      {
+        q: {
+          en: 'What internet speed is recommended for 4K streaming?',
+          ar: 'ما سرعة الإنترنت المناسبة لمشاهدة 4K؟',
+          fr: 'Quel débit internet est recommandé pour la 4K ?',
+          zh: '观看 4K 流媒体建议什么网速？'
+        },
+        a: {
+          en: 'A stable connection of 20–30 Mbps or higher is recommended for smooth 4K playback.',
+          ar: 'يُنصح بسرعة إنترنت مستقرة تبدأ من 20 إلى 30 Mbps لتشغيل 4K بسلاسة.',
+          fr: 'Un débit stable de 20 à 30 Mbps ou plus est recommandé pour une lecture 4K fluide.',
+          zh: '建议保持 20–30 Mbps 或以上的稳定网络带宽以获得流畅的 4K 体验。'
+        }
+      },
+      {
+        q: {
+          en: 'Can I watch on two devices at the same time?',
+          ar: 'هل يمكن المشاهدة على جهازين في نفس الوقت؟',
+          fr: 'Puis-je regarder sur deux appareils en même temps ?',
+          zh: '可以同时在两台设备上观看吗？'
+        },
+        a: {
+          en: 'Yes, the Family 12M plan supports 2 simultaneous devices, while single-device plans support 1 active stream at a time.',
+          ar: 'نعم، الباقة العائلية تدعم جهازين في نفس الوقت، بينما الباقات الفردية تدعم جهازاً نشطاً واحداً.',
+          fr: 'Oui, l’offre Famille 12M prend en charge 2 appareils simultanés, tandis que les offres individuelles gèrent 1 flux actif.',
+          zh: '可以，家庭 12 个月套餐支持 2 台设备同时播放，单设备套餐则支持同一时间 1 路播放。'
+        }
+      }
+    ];
+
+    function formatPrice(amount, curr = state.currency) {
+      if (curr === 'USD') return `$${amount}`;
+      return `€${amount}`;
+    }
+
+    function getPlanById(id) {
+      return plans.find(p => p.id === id) || plans[0];
+    }
+
+    function updateTrialLinks() {
+      const t = i18n[state.lang] || i18n.en;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.trialMsg)}`;
+      document.getElementById('heroTrialBtn').href = url;
+      document.getElementById('ctaTrialBtn').href = url;
+      document.getElementById('floatWaBtn').href = url;
+    }
+
+    function applyLanguage() {
+      const t = i18n[state.lang] || i18n.en;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          if (key === 'heroTitle') el.innerHTML = t[key];
+          else el.textContent = t[key];
+        }
       });
 
-      if (!('IntersectionObserver' in window)) {
-        targets.forEach(el => el.classList.add('is-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      targets.forEach(el => observer.observe(el));
+      document.getElementById('bouquetSearch').placeholder = t.searchPh;
+      document.getElementById('customerName').placeholder = t.namePh;
+      document.getElementById('customerContact').placeholder = t.contactPh;
+      document.getElementById('orderNotes').placeholder = t.notesPh;
+      updateTrialLinks();
     }
 
-    function updateNewYearLabels() {
-      const l = NY_LABELS[currentLang] || NY_LABELS.en;
-      const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setT('ny-label', l.title);
-      setT('ny-days-lbl', l.days);
-      setT('ny-hours-lbl', l.hrs);
-      setT('ny-mins-lbl', l.min);
-      setT('ny-secs-lbl', l.sec);
-    }
-
-    function tickNewYearCountdown() {
-      const target = new Date('2027-01-01T00:00:00').getTime();
-      const now = Date.now();
-      const diff = target - now;
-      const l = NY_LABELS[currentLang] || NY_LABELS.en;
-
-      if (diff <= 0) {
-        const lbl = document.getElementById('ny-label');
-        if (lbl) lbl.textContent = l.done;
-        ['ny-days', 'ny-hours', 'ny-mins', 'ny-secs'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = '00';
-        });
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      const pad = n => String(n).padStart(2, '0');
-      const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-
-      setT('ny-days', pad(days));
-      setT('ny-hours', pad(hours));
-      setT('ny-mins', pad(mins));
-      setT('ny-secs', pad(secs));
-    }
-
-    function renderMetrics() {
-      const container = document.getElementById('hero-metrics');
-      container.innerHTML = HERO_METRICS.map(m => `
-        <div class="space-y-1 border-s-2 border-cyan-400/50 ps-4">
-          <div class="text-2xl sm:text-3xl font-bold font-display text-white tabular-nums">${m.value}</div>
-          <div class="text-xs sm:text-sm text-neutral-400">${m.label[currentLang]}</div>
-        </div>
+    function renderHighlights() {
+      const grid = document.getElementById('highlightsGrid');
+      grid.innerHTML = highlights.map(h => `
+        <article class="feature-card">
+          <span class="feature-badge">${h.badge[state.lang] || h.badge.en}</span>
+          <h3>${h.title[state.lang] || h.title.en}</h3>
+          <p>${h.desc[state.lang] || h.desc.en}</p>
+        </article>
       `).join('');
     }
 
-    function renderApps() {
-      const container = document.getElementById('apps-grid');
-      container.innerHTML = OFFICIAL_APPS.map(app => `
-        <div class="p-5 rounded-xl bg-[#0E1525] border border-white/10 hover:border-cyan-400/40 transition-colors flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-white font-display">${app.name}</h3>
-            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 px-2.5 py-0.5 rounded">${app.badge}</span>
+    function renderPlans() {
+      const t = i18n[state.lang] || i18n.en;
+      const grid = document.getElementById('plansGrid');
+      const list = state.planFilter === 'all' ? plans : plans.filter(p => p.tier === state.planFilter);
+
+      grid.innerHTML = list.map(plan => `
+        <article class="plan-card ${plan.featured ? 'featured' : ''}">
+          <div>
+            <div class="plan-badges">
+              ${plan.badge ? `<span class="badge-gold">${plan.badge[state.lang] || plan.badge.en}</span>` : '<span></span>'}
+              <span class="badge-green">${plan.quality}</span>
+            </div>
+            <h3 class="plan-name">${plan.name[state.lang] || plan.name.en}</h3>
+            <p class="plan-sub">${plan.sub[state.lang] || plan.sub.en}</p>
+            <div class="price-row">
+              <span class="price-now">${formatPrice(plan.price[state.currency])}</span>
+              ${state.currency === 'USD' && plan.oldUsd ? `<span class="price-old">${formatPrice(plan.oldUsd)}</span>` : ''}
+              <span class="price-dur">/ ${plan.dur[state.lang] || plan.dur.en}</span>
+            </div>
+            <ul class="plan-list">
+              ${(plan.features[state.lang] || plan.features.en).map(f => `<li>${f}</li>`).join('')}
+            </ul>
           </div>
-          <p class="text-xs sm:text-sm text-neutral-400 font-mono">${app.spec}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderCapabilities() {
-      const container = document.getElementById('cap-grid');
-      container.innerHTML = CAPABILITIES.map(c => `
-        <div class="p-6 rounded-xl bg-[#0E1525] border border-white/10 space-y-4">
-          <span class="inline-block text-[11px] font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 px-2.5 py-1 rounded">${c.tag}</span>
-          <h3 class="text-lg font-bold text-white font-display">${c.title[currentLang]}</h3>
-          <p class="text-sm text-neutral-300 leading-relaxed">${c.desc[currentLang]}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderCategoryTabs() {
-      const t = UI_TEXT[currentLang].tabs;
-      const keys = ['all', 'live', 'movies', 'series'];
-      const container = document.getElementById('category-tabs');
-      container.innerHTML = keys.map(k => {
-        const active = currentCategory === k;
-        return `
-          <button type="button" onclick="setCategory('${k}')" class="px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${active ? 'bg-cyan-400 text-[#070B14]' : 'text-neutral-300 hover:text-white'}">
-            ${t[k]}
+          <button type="button" class="${plan.featured ? 'btn-primary' : 'btn-outline'}" onclick="choosePlan('${plan.id}')">
+            ${t.orderBtn}
           </button>
-        `;
-      }).join('');
+        </article>
+      `).join('');
     }
 
     function renderBouquets() {
-      const list = currentCategory === 'all' ? BOUQUETS : BOUQUETS.filter(b => b.category === currentCategory);
-      const container = document.getElementById('bouquets-grid');
-      container.innerHTML = list.map(b => `
-        <div class="p-6 rounded-xl bg-[#0E1525] border border-white/10 flex flex-col justify-between space-y-4">
-          <div class="space-y-2.5">
-            <div class="text-xs font-mono text-cyan-300">${b.count}</div>
-            <h3 class="text-lg font-bold text-white font-display">${b.title[currentLang]}</h3>
-            <p class="text-sm text-neutral-300 leading-relaxed">${b.desc[currentLang]}</p>
+      const grid = document.getElementById('bouquetsGrid');
+      const q = state.bouquetQuery.trim().toLowerCase();
+
+      const filtered = bouquets.filter(item => {
+        const catOk = state.bouquetCat === 'all' || item.cat === state.bouquetCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = `${item.title.en} ${item.title.ar} ${item.title.fr} ${item.title.zh} ${item.desc.en} ${item.tags.join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      grid.innerHTML = filtered.map(b => `
+        <article class="bouquet-card">
+          <img class="bouquet-img" src="${b.img}" alt="${b.alt}" loading="lazy" />
+          <div class="bouquet-body">
+            <div class="bouquet-top">
+              <h3 style="font-size: 1.04rem; font-weight: 800;">${b.title[state.lang] || b.title.en}</h3>
+              <span class="badge-green">${b.badge}</span>
+            </div>
+            <p style="color: var(--muted); font-size: 0.89rem;">${b.desc[state.lang] || b.desc.en}</p>
+            <div class="tag-row">
+              ${b.tags.map(tag => `<span class="mini-tag">${tag}</span>`).join('')}
+            </div>
           </div>
-          <a href="https://bestreamdigital.com/wa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:underline">
-            <span>bestreamdigital.com/wa</span>
-            <span>↗</span>
-          </a>
-        </div>
+        </article>
       `).join('');
     }
 
-    function renderPricing() {
-      const t = UI_TEXT[currentLang];
-      const container = document.getElementById('pricing-grid');
-      container.innerHTML = PRICING_PLANS.map(p => `
-        <div class="p-6 rounded-2xl border ${p.featured ? 'border-cyan-400 bg-[#111C31] shadow-xl shadow-cyan-500/10' : 'border-white/10 bg-[#0E1525]'} flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 px-2.5 py-0.5 rounded">${p.badge[currentLang]}</span>
+    function renderCompareTable() {
+      const table = document.getElementById('compareTable');
+      const headersByLang = {
+        en: ['Plan', 'Duration', 'Devices', 'Quality', 'Price', '1 Device', '2 Devices'],
+        ar: ['الباقة', 'المدة', 'الأجهزة', 'الجودة', 'السعر', 'جهاز واحد', 'جهازين'],
+        fr: ['Offre', 'Durée', 'Appareils', 'Qualité', 'Prix', '1 Appareil', '2 Appareils'],
+        zh: ['套餐', '时长', '设备数', '画质', '价格', '1 台设备', '2 台设备']
+      };
+      const h = headersByLang[state.lang] || headersByLang.en;
+
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>${h[0]}</th>
+            <th>${h[1]}</th>
+            <th>${h[2]}</th>
+            <th>${h[3]}</th>
+            <th>${h[4]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${plans.map(p => `
+            <tr>
+              <td><strong>${p.name[state.lang] || p.name.en}</strong></td>
+              <td>${p.dur[state.lang] || p.dur.en}</td>
+              <td><span class="cmp-check">${p.tier === 'family' ? h[6] : h[5]}</span></td>
+              <td>${p.quality}</td>
+              <td><strong style="color: var(--cyan);">${formatPrice(p.price[state.currency])}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    function renderGuides() {
+      const t = i18n[state.lang] || i18n.en;
+      const tabs = document.getElementById('deviceTabs');
+      const box = document.getElementById('guideContent');
+
+      tabs.innerHTML = devices.map(d => `
+        <button type="button" class="tab-chip ${d.id === state.selectedDeviceId ? 'active' : ''}" onclick="selectGuideDevice('${d.id}')">
+          ${d.label[state.lang] || d.label.en}
+        </button>
+      `).join('');
+
+      const active = devices.find(d => d.id === state.selectedDeviceId) || devices[0];
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;">
+          <h3 style="font-size: 1.12rem; font-weight: 800;">${active.label[state.lang] || active.label.en}</h3>
+          <span style="color: var(--cyan); font-size: 0.85rem; font-weight: 700;">${t.recApps} ${active.apps}</span>
+        </div>
+        <div class="steps-list">
+          ${active.steps.map((step, idx) => `
+            <div class="step-item">
+              <span class="step-num">${idx + 1}</span>
+              <p style="color: #e2e8f0; font-size: 0.93rem;">${step}</p>
             </div>
-            <h3 class="text-lg font-bold text-white font-display">${p.name[currentLang]}</h3>
-            <div class="flex items-baseline gap-1.5" dir="ltr">
-              <span class="text-3xl font-extrabold font-mono text-white tabular-nums">${p.price}</span>
-              <span class="text-xs text-neutral-400">${p.period[currentLang]}</span>
-            </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 pt-2 border-t border-white/10">
-              ${p.features[currentLang].map(f => `<li class="flex items-start gap-2"><span class="text-cyan-400">✓</span><span>${f}</span></li>`).join('')}
-            </ul>
-          </div>
-          <button type="button" onclick="selectPlanAndScroll('${p.id}', '${p.price}')" class="w-full py-3 px-4 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${p.featured ? 'bg-cyan-400 text-[#070B14] hover:bg-cyan-300' : 'bg-white/10 text-white hover:bg-white/15'}">
-            ${t.selectPlanBtn} (${p.price})
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderFormControls() {
+      const planSelect = document.getElementById('planSelect');
+      planSelect.innerHTML = plans.map(p => `
+        <option value="${p.id}" ${p.id === state.selectedPlanId ? 'selected' : ''}>
+          ${p.name[state.lang] || p.name.en} (${p.dur[state.lang] || p.dur.en}) — ${formatPrice(p.price[state.currency])}
+        </option>
+      `).join('');
+
+      const addonsContainer = document.getElementById('addonsContainer');
+      addonsContainer.innerHTML = addons.map(a => {
+        const checked = state.selectedAddons.has(a.id) ? 'checked' : '';
+        return `
+          <label class="addon-item">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 0.89rem;">
+              <input type="checkbox" ${checked} onchange="toggleAddon('${a.id}')" />
+              <span>${a.name[state.lang] || a.name.en}</span>
+            </span>
+            <strong style="color: var(--cyan); font-size: 0.88rem;">+${formatPrice(a.price[state.currency])}</strong>
+          </label>
+        `;
+      }).join('');
+
+      const deviceSelect = document.getElementById('deviceSelect');
+      deviceSelect.innerHTML = devices.map(d => `
+        <option value="${d.id}" ${d.id === state.selectedDeviceId ? 'selected' : ''}>${d.label[state.lang] || d.label.en}</option>
+      `).join('');
+
+      const paymentSelect = document.getElementById('paymentSelect');
+      paymentSelect.innerHTML = payments.map(pm => `
+        <option value="${pm.id}">${pm.label[state.lang] || pm.label.en}</option>
+      `).join('');
+
+      const paymentBadges = document.getElementById('paymentBadgesList');
+      paymentBadges.innerHTML = payments.map(pm => `
+        <div class="addon-item" style="cursor: default;">
+          <span style="font-size: 0.89rem; font-weight: 700;">${pm.label[state.lang] || pm.label.en}</span>
+          <span class="badge-green">✓</span>
+        </div>
+      `).join('');
+
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const plan = getPlanById(state.selectedPlanId);
+      let total = plan.price[state.currency];
+      state.selectedAddons.forEach(id => {
+        const ad = addons.find(x => x.id === id);
+        if (ad) total += ad.price[state.currency];
+      });
+      document.getElementById('totalPriceDisplay').textContent = formatPrice(total);
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = faqItems.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>${item.q[state.lang] || item.q.en}</span>
+            <span>${idx === 0 ? '−' : '+'}</span>
           </button>
+          <div class="faq-a">${item.a[state.lang] || item.a.en}</div>
         </div>
       `).join('');
     }
 
-    function setCategory(cat) {
-      currentCategory = cat;
-      renderCategoryTabs();
+    function choosePlan(planId) {
+      state.selectedPlanId = planId;
+      renderFormControls();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectGuideDevice(deviceId) {
+      state.selectedDeviceId = deviceId;
+      renderGuides();
+    }
+
+    function toggleAddon(addonId) {
+      if (state.selectedAddons.has(addonId)) state.selectedAddons.delete(addonId);
+      else state.selectedAddons.add(addonId);
+      updateTotal();
+    }
+
+    function toggleFaq(btn) {
+      const parent = btn.closest('.faq-item');
+      parent.classList.toggle('open');
+      const sign = btn.lastElementChild;
+      if (sign) sign.textContent = parent.classList.contains('open') ? '−' : '+';
+    }
+
+    function refreshAll() {
+      applyLanguage();
+      renderHighlights();
+      renderPlans();
       renderBouquets();
-      initScrollReveal();
+      renderCompareTable();
+      renderGuides();
+      renderFormControls();
+      renderFaq();
     }
 
-    function selectPlan(id, priceText) {
-      const map = {
-        trial: `24h Trial (${priceText})`,
-        '3m': `3 Months (${priceText})`,
-        '6m': `6 Months (${priceText})`,
-        '12m': `12 Months (${priceText})`,
-        family: `Family 2 Devices (${priceText})`
-      };
-      currentPlan = map[id] || priceText;
-      ['trial', '3m', '6m', '12m', 'family'].forEach(k => {
-        const btn = document.getElementById('plan-btn-' + k);
-        if (!btn) return;
-        if (k === id) {
-          btn.className = 'p-4 rounded-lg border text-start transition-colors cursor-pointer bg-cyan-400/15 border-cyan-400 text-white';
-        } else {
-          btn.className = 'p-4 rounded-lg border text-start transition-colors cursor-pointer bg-[#070B14] border-white/10 text-neutral-300';
-        }
+    document.getElementById('langSelect').addEventListener('change', e => {
+      state.lang = e.target.value;
+      refreshAll();
+    });
+
+    document.getElementById('currencyBtn').addEventListener('click', () => {
+      const idx = currencies.indexOf(state.currency);
+      state.currency = currencies[(idx + 1) % currencies.length];
+      document.getElementById('currencyBtn').textContent = state.currency;
+      refreshAll();
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    document.querySelectorAll('#planFilters .tab-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#planFilters .tab-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.planFilter = btn.getAttribute('data-filter');
+        renderPlans();
       });
-    }
+    });
 
-    function selectPlanAndScroll(id, priceText) {
-      selectPlan(id, priceText);
-      scrollToOrder();
-    }
+    document.querySelectorAll('#bouquetFilters .tab-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bouquetFilters .tab-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.bouquetCat = btn.getAttribute('data-cat');
+        renderBouquets();
+      });
+    });
 
-    function scrollToOrder() {
-      const el = document.getElementById('order');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById('bouquetSearch').addEventListener('input', e => {
+      state.bouquetQuery = e.target.value;
+      renderBouquets();
+    });
 
-    function submitOrderForm(e) {
+    document.getElementById('planSelect').addEventListener('change', e => {
+      state.selectedPlanId = e.target.value;
+      updateTotal();
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('input-name').value.trim();
-      const device = document.getElementById('input-device').value.trim();
-      const app = document.getElementById('input-app').value;
-      const msg = `BE STREAM Digital (bestreamdigital.com)%0APlan: ${encodeURIComponent(currentPlan)}%0AName: ${encodeURIComponent(name)}%0ADevice: ${encodeURIComponent(device)}%0AApp: ${encodeURIComponent(app)}`;
-      window.open(`https://bestreamdigital.com/wa?text=${msg}`, '_blank', 'noopener,noreferrer');
-    }
+      const plan = getPlanById(state.selectedPlanId);
+      const dev = devices.find(d => d.id === document.getElementById('deviceSelect').value) || devices[0];
+      const pay = payments.find(p => p.id === document.getElementById('paymentSelect').value) || payments[0];
+      const name = document.getElementById('customerName').value.trim();
+      const contact = document.getElementById('customerContact').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const totalText = document.getElementById('totalPriceDisplay').textContent;
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      const t = UI_TEXT[lang];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
+      const selectedAddonNames = Array.from(state.selectedAddons)
+        .map(id => addons.find(a => a.id === id))
+        .filter(Boolean)
+        .map(a => a.name[state.lang] || a.name.en);
 
-      ['en', 'fr', 'ar'].forEach(l => {
-        const btn = document.getElementById('lang-btn-' + l);
-        if (!btn) return;
-        btn.className = l === lang
-          ? 'px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-cyan-400 text-[#070B14]'
-          : 'px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-neutral-300 hover:text-white';
+      const summary = [
+        'BE STREAM digital — Order Request',
+        `Plan: ${plan.name[state.lang] || plan.name.en} (${plan.dur[state.lang] || plan.dur.en})`,
+        `Add-ons: ${selectedAddonNames.length ? selectedAddonNames.join(', ') : 'None'}`,
+        `Device: ${dev.label[state.lang] || dev.label.en}`,
+        `Payment: ${pay.label[state.lang] || pay.label.en}`,
+        `Total: ${totalText}`,
+        `Name: ${name}`,
+        `Contact: ${contact}`,
+        notes ? `Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      state.latestOrderText = summary;
+      document.getElementById('ticketTitle').textContent = state.lang === 'ar'
+        ? 'تم تجهيز تذكرة الطلب بنجاح'
+        : state.lang === 'fr'
+          ? 'Ticket de Commande Prêt'
+          : state.lang === 'zh'
+            ? '订单凭证已生成'
+            : 'Order Ticket Ready';
+      document.getElementById('ticketBody').textContent = summary;
+      document.getElementById('toastMsg').textContent = '';
+
+      const subject = encodeURIComponent(`BE STREAM digital Order - ${plan.name.en}`);
+      const body = encodeURIComponent(summary);
+      document.getElementById('emailSendBtn').href = `mailto:contact@bestreamdigital.com?subject=${subject}&body=${body}`;
+      document.getElementById('waSendBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${body}`;
+
+      const box = document.getElementById('ticketBox');
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('copyTicketBtn').addEventListener('click', () => {
+      if (!state.latestOrderText) return;
+      const msg = (i18n[state.lang] || i18n.en).copied;
+      navigator.clipboard.writeText(state.latestOrderText).then(() => {
+        document.getElementById('toastMsg').textContent = msg;
+      }).catch(() => {
+        document.getElementById('toastMsg').textContent = msg;
       });
+    });
 
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
-
-      setText('nav-apps', t.navApps);
-      setText('nav-capabilities', t.navCap);
-      setText('nav-bouquets', t.navBouquets);
-      setText('nav-pricing', t.navPricing);
-      setText('mnav-apps', t.navApps);
-      setText('mnav-capabilities', t.navCap);
-      setText('mnav-bouquets', t.navBouquets);
-      setText('mnav-pricing', t.navPricing);
-      setText('nav-cta', t.navCta);
-      setText('hero-status', t.heroStatus);
-      setText('hero-kicker', t.heroKicker);
-      setText('hero-headline', t.heroHeadline);
-      setText('hero-desc', t.heroDesc);
-      setText('hero-primary-cta', t.heroPrimaryCta);
-      setText('hero-secondary-cta', t.heroSecondaryCta);
-      setText('screen-title', t.screenTitle);
-      setText('screen-cta', t.screenCta);
-      setText('apps-kicker', t.appsKicker);
-      setText('apps-title', t.appsTitle);
-      setText('apps-subtitle', t.appsSubtitle);
-      setText('cap-kicker', t.capKicker);
-      setText('cap-title', t.capTitle);
-      setText('cap-subtitle', t.capSubtitle);
-      setText('bouquets-kicker', t.bouquetsKicker);
-      setText('bouquets-title', t.bouquetsTitle);
-      setText('bouquets-subtitle', t.bouquetsSubtitle);
-      setText('pricing-kicker', t.pricingKicker);
-      setText('pricing-title', t.pricingTitle);
-      setText('pricing-subtitle', t.pricingSubtitle);
-      setText('order-kicker', t.orderKicker);
-      setText('order-title', t.orderTitle);
-      setText('order-desc', t.orderDesc);
-      setText('sales-card-title', t.salesCardTitle);
-      setText('sales-card-sub', t.salesCardSub);
-      setText('support-card-title', t.supportCardTitle);
-      setText('support-card-sub', t.supportCardSub);
-      setText('email-card-title', t.emailCardTitle);
-      setText('email-card-sub', t.emailCardSub);
-      setText('form-heading', t.formHeading);
-      setText('form-subheading', t.formSubheading);
-      setText('form-plan-trial-label', t.planTrialLabel);
-      setText('form-plan-3m-label', t.plan3mLabel);
-      setText('form-plan-6m-label', t.plan6mLabel);
-      setText('form-plan-12m-label', t.plan12mLabel);
-      setText('form-plan-family-label', t.planFamilyLabel);
-      setText('label-name', t.labelName);
-      setText('label-device', t.labelDevice);
-      setText('label-app', t.labelApp);
-      setText('submit-order-btn', t.submitBtn);
-      setText('footer-desc', t.footerDesc);
-      setText('footer-rights', t.footerRights);
-
-      const nameInput = document.getElementById('input-name');
-      const deviceInput = document.getElementById('input-device');
-      if (nameInput) nameInput.placeholder = t.placeholderName;
-      if (deviceInput) deviceInput.placeholder = t.placeholderDevice;
-
-      updateNewYearLabels();
-      tickNewYearCountdown();
-      renderMetrics();
-      renderApps();
-      renderCapabilities();
-      renderCategoryTabs();
-      renderBouquets();
-      renderPricing();
-      initScrollReveal();
-    }
-
-    setLanguage('en');
-    setInterval(tickNewYearCountdown, 1000);
+    refreshAll();
   </script>
 </body>
 </html>
